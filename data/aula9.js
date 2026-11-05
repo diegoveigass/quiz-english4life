@@ -1,7 +1,9 @@
 // Aula 9 — Possessivos: possessive adjectives (my, your, his...) x possessive pronouns (mine, yours, his...)
 // Baseado em: aula_9_26_10_26 (quadro "Personal Pronouns Chart" com as 5 colunas — subjective, objective,
 // possessive adjective, possessive pronoun, reflexive — e os links de Test-English (A1 possessive adjectives)
-// e Perfect English Grammar (possessive pronouns and possessive adjectives exercise 1)).
+// e Perfect English Grammar (possessive pronouns and possessive adjectives exercise 1)), e o PDF do Murphy
+// (Basic Grammar in Use, unidades 60-65) com as respostas do Diego: o lote 2 mira nos erros reais das
+// unidades 60-63 e cobre as 64-65, que estavam em branco.
 // Frases e textos originais, inspirados nos exercícios da pasta.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -39,7 +41,10 @@
         "\"Seu/sua\" do português é ambíguo — em inglês escolha pelo dono: dele = his, dela = her, de você = your, deles/delas = their.",
         "Partes do corpo e roupas levam possessivo, não \"the\": I broke my arm, she washed her hair, put your coat on.",
         "Nunca use artigo junto com o possessivo: \"the my car\" está errado → my car. E \"a friend of mine\", não \"a friend of me\".",
-        "Para dizer \"meu próprio\", use own depois do possessivo: my own room, their own business."
+        "Para dizer \"meu próprio\", use own depois do possessivo: my own room, their own business.",
+        "Sujeito x objeto: antes do verbo é they (Where are they?); depois do verbo ou de preposição é them (I can't find them, for them).",
+        "Reflexivo = a ação volta para quem faz (He hurt himself). By myself = sozinho. Each other = um ao outro (They know each other).",
+        "Pessoa leva 's (my sister's house, Rafa's); plural com -s leva só o apóstrofo (my parents' car); coisa e lugar levam of (the end of the street)."
       ]
     },
 
@@ -642,6 +647,628 @@
         options: ["She wants her own room.", "She wants own her room.", "She wants a own room."],
         answer: "She wants her own room.",
         explanation: "\"Own\" (próprio) vem depois do possessivo: her own room, my own car."
+      },
+
+      // ---- Lote 2: estilo Murphy (Basic Grammar in Use, unidades 60-65), mirando nos erros reais do PDF ----
+      // Sujeito x objeto (unidade 60)
+      {
+        id: "a9-multi-5",
+        type: "multi",
+        topic: "subject-object-pronouns",
+        prompt: "Complete do mesmo jeito: uma pessoa quer encontrar a outra, mas a outra não quer.",
+        blanks: [
+          { label: "\"They want to meet him, but ___ doesn't want to meet them.\"", accept: ["he"] },
+          { label: "\"He wants to meet them, but they don't want to meet ___ .\"", accept: ["him"] },
+          { label: "\"You want to meet us, but ___ don't want to meet you.\"", accept: ["we"] },
+          { label: "\"She wants to meet me, but I don't want to meet ___ .\"", accept: ["her"] },
+          { label: "\"I want to meet you, but you don't want to meet ___ .\"", accept: ["me"] }
+        ],
+        explanation: "Antes do verbo vem o sujeito (he, we); depois do verbo vem o objeto (him, her, me)."
+      },
+      {
+        id: "a9-mc-41",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "Mrs. Almeida is very rude. I don't like ___.",
+        options: ["her", "him", "she"],
+        answer: "her",
+        explanation: "Mrs. é tratamento de mulher → objeto \"her\". Foi o que escapou no exercício 60.3 do Murphy (Mrs. + \"him\")."
+      },
+      {
+        id: "a9-mc-42",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "Mr. Duarte is a great teacher. All the students like ___.",
+        options: ["him", "her", "he"],
+        answer: "him",
+        explanation: "Mr. é tratamento de homem. Depois do verbo \"like\" vem o objeto → him."
+      },
+      {
+        id: "a9-fill-17",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete: \"Ms. Tavares is my new boss. I really like ___ .\"",
+        accept: ["her"],
+        explanation: "Ms. (como Mrs. e Miss) é tratamento de mulher → her."
+      },
+      {
+        id: "a9-match-4",
+        type: "match",
+        topic: "subject-object-pronouns",
+        prompt: "Qual pronome objeto substitui cada um? (him, her, it ou them)",
+        pairs: [
+          { left: "Mr. Lima", right: "him" },
+          { left: "Mrs. Lima", right: "her" },
+          { left: "Mr. and Mrs. Lima", right: "them" },
+          { left: "my laptop", right: "it" },
+          { left: "my glasses", right: "them" },
+          { left: "my keys", right: "them" }
+        ],
+        explanation: "Coisa no singular = it; qualquer plural (pessoas ou coisas) = them. Glasses e keys são plurais, então são them."
+      },
+      {
+        id: "a9-mc-43",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "I can't find my glasses. Where are ___?",
+        options: ["they", "them", "their"],
+        answer: "they",
+        explanation: "Em \"Where are ___?\" a lacuna é o SUJEITO do verbo are (eles estão onde?) → they. \"Them\" parece certo porque vem no fim, mas foi o erro do 60.4 (\"Where are them?\")."
+      },
+      {
+        id: "a9-mc-44",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "The tickets? Where are ___? I can't see ___.",
+        options: ["they / them", "them / them", "they / they"],
+        answer: "they / them",
+        explanation: "Sujeito de \"are\" → they. Objeto de \"see\" → them. A mesma coisa muda de forma conforme a função na frase."
+      },
+      {
+        id: "a9-fill-18",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete: \"I bought new shoes, but I can't find them. Where are ___ ?\"",
+        accept: ["they"],
+        explanation: "Where are they? O pronome é sujeito de \"are\", mesmo vindo no fim da pergunta."
+      },
+      {
+        id: "a9-mc-45",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "Júlia loves languages. ___ speaks three of them.",
+        options: ["She", "Her", "Hers"],
+        answer: "She",
+        explanation: "Começa a frase e faz a ação (speaks) → sujeito \"she\"."
+      },
+      {
+        id: "a9-mc-46",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "My sister has a new boss, a man called Otávio, but ___ doesn't like ___ very much.",
+        options: ["she / him", "her / him", "she / he"],
+        answer: "she / him",
+        explanation: "Quem não gosta é a irmã (sujeito → she); de quem ela não gosta é o chefe (objeto → him)."
+      },
+      {
+        id: "a9-mc-47",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "This coffee isn't for you. It's for ___.",
+        options: ["me", "I", "my"],
+        answer: "me",
+        explanation: "Depois de preposição (for, to, with, of, at) vem sempre o objeto: for me, with us, at her."
+      },
+      {
+        id: "a9-fill-19",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete: \"We're going to the beach. Do you want to come with ___ ?\"",
+        accept: ["us"],
+        explanation: "Depois de \"with\" vem o objeto: we → us."
+      },
+      {
+        id: "a9-fill-20",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete: \"Spiders? I'm afraid of ___ .\"",
+        accept: ["them"],
+        explanation: "Spiders é plural, e depois da preposição \"of\" vem o objeto → them."
+      },
+      {
+        id: "a9-fill-21",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete: \"I bought a new bag. Do you want to see ___ ?\"",
+        accept: ["it"],
+        explanation: "A bag = uma coisa, singular → it (igual como sujeito e como objeto)."
+      },
+      {
+        id: "a9-fill-22",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete com like + pronome: \"This is my new bike. Do you ___ ?\"",
+        accept: ["like it"],
+        explanation: "A bike = it → Do you like it?"
+      },
+      {
+        id: "a9-fill-23",
+        type: "fill",
+        topic: "subject-object-pronouns",
+        prompt: "Complete com like + pronome: \"These are my new glasses. Do you ___ ?\"",
+        accept: ["like them"],
+        explanation: "Glasses é plural → Do you like them?"
+      },
+      {
+        id: "a9-multi-6",
+        type: "multi",
+        topic: "subject-object-pronouns",
+        prompt: "Complete com give + it/them + to + pessoa:",
+        blanks: [
+          { label: "\"She needs the charger. Can you ___ ?\"", accept: ["give it to her"] },
+          { label: "\"I want those photos. Can you ___ ?\"", accept: ["give them to me"] },
+          { label: "\"They need the money. Can you ___ ?\"", accept: ["give it to them"] },
+          { label: "\"We need the keys. Can you ___ ?\"", accept: ["give them to us"] }
+        ],
+        explanation: "A ordem é give + coisa (it/them) + to + pessoa. Money é incontável, então é it; keys e photos são plurais, então são them."
+      },
+
+      // Possessivo segue o dono (unidade 61)
+      {
+        id: "a9-mc-48",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "Caio has a brother and a sister. ___ brother is five, and ___ sister is two.",
+        options: ["His / his", "His / her", "Her / his"],
+        answer: "His / his",
+        explanation: "O dono dos dois é o Caio → his nas duas partes. Foi o erro do 61.4 (\"his brother... her sister\"): a irmã é mulher, mas o dono continua sendo homem."
+      },
+      {
+        id: "a9-mc-49",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "Miguel is having lunch with ___ wife and ___ daughter.",
+        options: ["his / his", "his / her", "her / her"],
+        answer: "his / his",
+        explanation: "Esposa e filha são mulheres, mas o dono da relação é o Miguel → his wife, his daughter."
+      },
+      {
+        id: "a9-mc-50",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "Aline has two brothers. ___ brothers both live in Manaus.",
+        options: ["Her", "His", "Their"],
+        answer: "Her",
+        explanation: "Quem tem os irmãos é a Aline → her. O plural de \"brothers\" não muda nada, porque o possessivo não concorda com a coisa possuída."
+      },
+      {
+        id: "a9-fill-24",
+        type: "fill",
+        topic: "possessive-adjectives",
+        prompt: "Complete: \"Otávio has a son and a daughter. ___ daughter is a doctor.\"",
+        accept: ["his"],
+        explanation: "A filha é do Otávio → his daughter, mesmo ela sendo mulher."
+      },
+      {
+        id: "a9-mc-51",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "Do you think most teachers like ___ students?",
+        options: ["their", "his", "theirs"],
+        answer: "their",
+        explanation: "\"Most teachers\" é plural → their. \"Theirs\" não aceita substantivo depois."
+      },
+      {
+        id: "a9-mc-52",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "Most teenagers in my city ___ with their families.",
+        options: ["live", "lives", "living"],
+        answer: "live",
+        explanation: "\"Most teenagers\" é plural (they) → live, sem -s. Foi o que escapou no 61.2: o possessivo estava certo, mas o verbo ficou \"lives\"."
+      },
+      {
+        id: "a9-fill-25",
+        type: "fill",
+        topic: "possessive-adjectives",
+        prompt: "Complete o verbo: \"Most people ___ (want) a better job.\"",
+        accept: ["want"],
+        explanation: "\"Most people\" é plural → want, sem -s."
+      },
+      {
+        id: "a9-fill-26",
+        type: "fill",
+        topic: "possessive-adjectives",
+        prompt: "Complete: \"Are you going to comb ___ hair before the photo?\"",
+        accept: ["your"],
+        explanation: "Parte do corpo leva possessivo: your hair."
+      },
+      {
+        id: "a9-multi-7",
+        type: "multi",
+        topic: "possessive-adjectives",
+        prompt: "Complete com my/his/her/our/your/their + uma destas palavras: car, lunch, name, room, uniform, wallet.",
+        blanks: [
+          { label: "\"I can't pay. I don't have ___ .\"", accept: ["my wallet"] },
+          { label: "\"Bruna is a nurse. ___ is white.\"", accept: ["her uniform"] },
+          { label: "\"Please sit down and eat ___ .\"", accept: ["your lunch"] },
+          { label: "\"Do you know that woman?\" \"I've seen her, but I don't know ___ .\"", accept: ["her name"] },
+          { label: "\"The kids are cleaning ___ .\"", accept: ["their room"] },
+          { label: "\"We came by taxi because ___ is at the garage.\"", accept: ["our car"] }
+        ],
+        explanation: "Sempre possessivo + substantivo. Quem define o possessivo é o dono (a Bruna → her; the kids → their; we → our)."
+      },
+
+      // Adjetivo x pronome e whose (unidade 62)
+      {
+        id: "a9-multi-8",
+        type: "multi",
+        topic: "possessive-pronouns",
+        prompt: "Escolha a palavra certa e digite-a:",
+        blanks: [
+          { label: "\"It's my mistake, not ___ .\" (your/yours)", accept: ["yours"] },
+          { label: "\"___ dog is bigger than hers.\" (My/Mine)", accept: ["my"] },
+          { label: "\"My dog is bigger than ___ .\" (her/hers)", accept: ["hers"] },
+          { label: "\"Their flat has a balcony. ___ doesn't.\" (Our/Ours)", accept: ["ours"] },
+          { label: "\"Whose shoes are those? ___ or mine?\" (Your/Yours)", accept: ["yours"] },
+          { label: "\"She's meeting ___ cousins tonight.\" (her/hers)", accept: ["her"] }
+        ],
+        explanation: "Substantivo logo depois → my, her. Sozinho, no lugar do substantivo → yours, hers, ours."
+      },
+      {
+        id: "a9-multi-9",
+        type: "multi",
+        topic: "possessive-pronouns",
+        prompt: "Complete com friend(s) of mine/yours/his/hers/ours:",
+        blanks: [
+          { label: "\"I went to the gym with a ___ .\" (um amigo meu)", accept: ["friend of mine"] },
+          { label: "\"She went to Recife with some ___ .\" (uns amigos dela)", accept: ["friends of hers"] },
+          { label: "\"Are those men ___ ?\" (amigos seus)", accept: ["friends of yours"] },
+          { label: "\"Rafa is having lunch with a ___ .\" (um amigo dele)", accept: ["friend of his"] },
+          { label: "\"We stayed with some ___ .\" (uns amigos nossos)", accept: ["friends of ours"] }
+        ],
+        explanation: "Depois de \"of\" nessa estrutura vem o possessive pronoun, nunca o objeto: a friend of mine, não \"a friend of me\"."
+      },
+      {
+        id: "a9-mc-53",
+        type: "mc",
+        topic: "possessive-pronouns",
+        prompt: "Qual pergunta está escrita corretamente?",
+        options: ["Whose socks are these?", "Whos socks are these?", "Who's socks are these?"],
+        answer: "Whose socks are these?",
+        explanation: "A grafia é whose, com -e. No 62.4 apareceu \"Whos\", e \"who's\" é contração de \"who is\"."
+      },
+      {
+        id: "a9-fill-27",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Monte a pergunta sobre o dono: você está segurando um casaco (coat).",
+        accept: ["whose coat is this", "whose is this", "whose coat is that", "whose is that"],
+        explanation: "Whose + coisa + is this? Whose também funciona sem o substantivo: Whose is this?"
+      },
+      {
+        id: "a9-fill-28",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Monte a pergunta sobre o dono: você está segurando uns óculos (glasses).",
+        accept: ["whose glasses are these", "whose are these", "whose glasses are those", "whose are those"],
+        explanation: "Glasses é plural → are these. Whose glasses are these?"
+      },
+      {
+        id: "a9-fill-29",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Responda usando um possessive pronoun: \"Whose scarf is this?\" (é da Camila)",
+        accept: ["it's hers", "it is hers", "hers"],
+        explanation: "Camila's scarf = her scarf → It's hers."
+      },
+      {
+        id: "a9-fill-30",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Responda usando um possessive pronoun: \"Whose boots are these?\" (são suas e do seu irmão)",
+        accept: ["they're ours", "they are ours", "ours"],
+        explanation: "\"Eu e meu irmão\" = we → our boots → They're ours. Boots é plural, por isso they're."
+      },
+
+      // Tudo junto (unidade 63)
+      {
+        id: "a9-mc-54",
+        type: "mc",
+        topic: "possessive-adjectives",
+        prompt: "They invited me to spend the weekend with them at ___ apartment.",
+        options: ["their", "theirs", "them"],
+        answer: "their",
+        explanation: "Vem substantivo depois (apartment) → their. No 63.2 apareceu \"theirs\" antes de \"house\", mas essa forma só funciona sem o substantivo."
+      },
+      {
+        id: "a9-multi-10",
+        type: "multi",
+        topic: "pronoun-families",
+        prompt: "Complete do mesmo jeito (convite para passar o fim de semana):",
+        blanks: [
+          { label: "\"I invited her to spend the weekend with ___ at my place.\"", accept: ["me"] },
+          { label: "\"My cousins invited us to spend the weekend with them at ___ place.\"", accept: ["their"] },
+          { label: "\"She invited me to spend the weekend with ___ at her place.\"", accept: ["her"] },
+          { label: "\"Did you invite them to spend the weekend with you at ___ place?\"", accept: ["your"] },
+          { label: "\"We invited him to spend the weekend with ___ at our place.\"", accept: ["us"] }
+        ],
+        explanation: "Depois de \"with\" vem o objeto (me, us, her); antes de \"place\" vem o possessive adjective (their, your)."
+      },
+      {
+        id: "a9-multi-11",
+        type: "multi",
+        topic: "possessive-pronouns",
+        prompt: "Complete a troca de telefones com um possessive pronoun:",
+        blanks: [
+          { label: "\"I gave him my number, and he gave me ___ .\"", accept: ["his"] },
+          { label: "\"She gave me her number, and I gave her ___ .\"", accept: ["mine"] },
+          { label: "\"We gave them our number, and they gave us ___ .\"", accept: ["theirs"] },
+          { label: "\"You gave her your number, and she gave you ___ .\"", accept: ["hers"] },
+          { label: "\"He gave us his number, and we gave him ___ .\"", accept: ["ours"] }
+        ],
+        explanation: "O pronome fica sozinho, no lugar de \"number\", e pertence a quem está dando: he gave → his; I gave → mine."
+      },
+      {
+        id: "a9-mc-55",
+        type: "mc",
+        topic: "subject-object-pronouns",
+        prompt: "Where are my sunglasses? Where did I put ___?",
+        options: ["them", "it", "they"],
+        answer: "them",
+        explanation: "Sunglasses é plural → them. No 63.4 apareceu \"it\" para falar de keys: confira sempre se a coisa está no singular ou no plural."
+      },
+      {
+        id: "a9-mc-56",
+        type: "mc",
+        topic: "possessive-pronouns",
+        prompt: "I can't find my pencil. Can I use ___? — Sure, here you are.",
+        options: ["yours", "it", "your"],
+        answer: "yours",
+        explanation: "O lápis perdido é o meu; quero usar o SEU → yours (= your pencil). \"It\" seria o mesmo lápis que sumiu. Foi a pegadinha do 63.4."
+      },
+      {
+        id: "a9-fill-31",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Complete: \"I forgot my umbrella. Can I borrow ___ ?\" (o seu)",
+        accept: ["yours"],
+        explanation: "Yours = your umbrella. O meu ficou em casa, então o que eu peço é o seu."
+      },
+      {
+        id: "a9-fill-32",
+        type: "fill",
+        topic: "possessive-pronouns",
+        prompt: "Complete: \"He didn't have a jacket, so she gave him ___ .\" (a dela)",
+        accept: ["hers"],
+        explanation: "Hers = her jacket."
+      },
+      {
+        id: "a9-mc-57",
+        type: "mc",
+        topic: "pronoun-families",
+        prompt: "\"Do you remember that man?\" \"Yes, I remember ___, but I forgot ___ name.\"",
+        options: ["him / his", "his / him", "he / his"],
+        answer: "him / his",
+        explanation: "Depois do verbo \"remember\" → objeto (him). Antes do substantivo \"name\" → possessivo (his)."
+      },
+      {
+        id: "a9-fill-33",
+        type: "fill",
+        topic: "possessive-adjectives",
+        prompt: "Complete: \"Do you remember those women?\" \"Yes, I remember them, but I forgot ___ names.\"",
+        accept: ["their"],
+        explanation: "Those women = they → their names."
+      },
+      {
+        id: "a9-fill-34",
+        type: "fill",
+        topic: "possessive-adjectives",
+        prompt: "Complete: \"Do you remember me?\" \"Yes, I remember you, but I forgot ___ name.\"",
+        accept: ["your"],
+        explanation: "Falando com a própria pessoa → your name."
+      },
+
+      // Reflexivos, by myself e each other (unidade 64, em branco no PDF)
+      {
+        id: "a9-multi-12",
+        type: "multi",
+        topic: "reflexive-pronouns",
+        prompt: "Complete com myself/yourself/himself/herself/yourselves/themselves:",
+        blanks: [
+          { label: "\"It isn't his fault. I blame ___ .\"", accept: ["myself"] },
+          { label: "\"Sandra loved her week in Bahia. She enjoyed ___ .\"", accept: ["herself"] },
+          { label: "\"The kids had fun at the party. They enjoyed ___ .\"", accept: ["themselves"] },
+          { label: "\"He touched the hot oven and burned ___ .\"", accept: ["himself"] },
+          { label: "\"You two are going to Rio? Enjoy ___ !\"", accept: ["yourselves"] },
+          { label: "\"It's your first day here. Please introduce ___ to the class.\" (uma pessoa)", accept: ["yourself"] }
+        ],
+        explanation: "O reflexivo aparece quando quem faz e quem recebe a ação são a mesma pessoa. Falando com uma pessoa é yourself; com duas ou mais, yourselves."
+      },
+      {
+        id: "a9-mc-58",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "Tiago is checking his tie. He's looking at ___ in the mirror.",
+        options: ["himself", "him", "his"],
+        answer: "himself",
+        explanation: "A mesma pessoa olha e é olhada → himself. \"He's looking at him\" seria olhando para outro homem."
+      },
+      {
+        id: "a9-mc-59",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "O que quer dizer \"Bruna is drawing him\"?",
+        options: ["Ela está desenhando outra pessoa, um homem.", "Ela está desenhando a si mesma.", "Eles estão desenhando um ao outro."],
+        answer: "Ela está desenhando outra pessoa, um homem.",
+        explanation: "\"Him\" é objeto comum: são duas pessoas diferentes. A si mesma seria \"herself\"; um ao outro seria \"each other\"."
+      },
+      {
+        id: "a9-mc-60",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "Some students sing to ___ when they're nervous.",
+        options: ["themselves", "them", "each other"],
+        answer: "themselves",
+        explanation: "Cada aluno canta para si mesmo → themselves. \"Them\" seria cantar para outras pessoas."
+      },
+      {
+        id: "a9-mc-61",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "\"Did Tiago travel with friends?\" \"No, he travelled ___.\"",
+        options: ["by himself", "by him", "with himself"],
+        answer: "by himself",
+        explanation: "By + reflexivo = sozinho: by myself, by himself, by themselves."
+      },
+      {
+        id: "a9-multi-13",
+        type: "multi",
+        topic: "reflexive-pronouns",
+        prompt: "Troque \"alone\" por by myself/by yourself/by herself etc.:",
+        blanks: [
+          { label: "\"Ana works alone.\" → \"Ana works ___ .\"", accept: ["by herself"] },
+          { label: "\"I went to the beach alone.\" → \"I went to the beach ___ .\"", accept: ["by myself"] },
+          { label: "\"Don't walk home alone!\" (uma pessoa) → \"Don't walk home ___ !\"", accept: ["by yourself"] },
+          { label: "\"My grandparents travel alone.\" → \"My grandparents travel ___ .\"", accept: ["by themselves"] },
+          { label: "\"We did the work alone.\" → \"We did the work ___ .\"", accept: ["by ourselves"] }
+        ],
+        explanation: "O reflexivo acompanha o sujeito: Ana → herself, I → myself, you → yourself, my grandparents → themselves, we → ourselves."
+      },
+      {
+        id: "a9-fill-35",
+        type: "fill",
+        topic: "reflexive-pronouns",
+        prompt: "Escreva a frase com each other. Rafa: \"I can't hear her.\" Bia: \"I can't hear him.\" → They...",
+        accept: ["they can't hear each other", "they cannot hear each other", "can't hear each other"],
+        explanation: "Ele não ouve ela e ela não ouve ele → They can't hear each other (um ao outro)."
+      },
+      {
+        id: "a9-fill-36",
+        type: "fill",
+        topic: "reflexive-pronouns",
+        prompt: "Escreva a frase com each other. Duda: \"I send him messages.\" Leo: \"I send her messages.\" → They...",
+        accept: ["they send each other messages", "they send messages to each other", "send each other messages", "send messages to each other"],
+        explanation: "A ação vai nos dois sentidos → each other: They send each other messages."
+      },
+      {
+        id: "a9-mc-62",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "Léo and Ana looked at ___ and smiled. (ele olhou para ela, ela olhou para ele)",
+        options: ["each other", "themselves", "them"],
+        answer: "each other",
+        explanation: "Um olha para o outro → each other. \"Themselves\" seria cada um olhando para si mesmo."
+      },
+      {
+        id: "a9-mc-63",
+        type: "mc",
+        topic: "reflexive-pronouns",
+        prompt: "Léo and Ana looked at ___ in the shop window. (cada um olhou para o próprio reflexo)",
+        options: ["themselves", "each other", "them"],
+        answer: "themselves",
+        explanation: "Cada um olha para si mesmo → themselves: he looked at himself, she looked at herself."
+      },
+      {
+        id: "a9-multi-14",
+        type: "multi",
+        topic: "reflexive-pronouns",
+        prompt: "Complete com each other, ourselves/yourselves ou us/them:",
+        blanks: [
+          { label: "\"You can teach Rui, and Rui can teach you. So you and Rui can teach ___ .\"", accept: ["each other"] },
+          { label: "\"There's coffee in the kitchen. If you and Bia are thirsty, you can help ___ .\"", accept: ["yourselves"] },
+          { label: "\"We didn't go to Carlos's wedding. He didn't invite ___ .\"", accept: ["us"] },
+          { label: "\"When we go to the beach, we always enjoy ___ .\"", accept: ["ourselves"] },
+          { label: "\"Who are those men? Do you work with ___ ?\"", accept: ["them"] },
+          { label: "\"Bruna and Elis were neighbors, but they never call ___ now.\"", accept: ["each other"] }
+        ],
+        explanation: "Ação entre duas pessoas → each other. Ação que volta para quem faz → -selves. Ação que vai para outra pessoa → us/them."
+      },
+
+      // 's, s' e of (unidade 65, em branco no PDF)
+      {
+        id: "a9-mc-64",
+        type: "mc",
+        topic: "possessive-s",
+        prompt: "Qual frase é a mais natural em inglês?",
+        options: ["I stayed at my aunt's house.", "I stayed at the house of my aunt.", "I stayed at my aunt house."],
+        answer: "I stayed at my aunt's house.",
+        explanation: "Para pessoas usamos 's: my aunt's house. \"The house of my aunt\" é tradução ao pé da letra do português."
+      },
+      {
+        id: "a9-mc-65",
+        type: "mc",
+        topic: "possessive-s",
+        prompt: "Qual frase é a mais natural em inglês?",
+        options: ["Sign your name at the bottom of the form.", "Sign your name at the form's bottom.", "Sign your name at the form bottom's."],
+        answer: "Sign your name at the bottom of the form.",
+        explanation: "Para coisas e lugares normalmente usamos of: the bottom of the form, the end of the street."
+      },
+      {
+        id: "a9-mc-66",
+        type: "mc",
+        topic: "possessive-s",
+        prompt: "\"My friends' car is new.\" Quantos amigos são donos do carro?",
+        options: ["Dois ou mais", "Só um", "Não dá para saber"],
+        answer: "Dois ou mais",
+        explanation: "Apóstrofo depois do -s (friends') = plural. Um amigo só seria my friend's car."
+      },
+      {
+        id: "a9-mc-67",
+        type: "mc",
+        topic: "possessive-s",
+        prompt: "Nina's bike is newer than ___.",
+        options: ["Bia's", "Bia", "of Bia"],
+        answer: "Bia's",
+        explanation: "O 's pode ficar sem substantivo depois, para não repetir: Bia's = Bia's bike."
+      },
+      {
+        id: "a9-fill-37",
+        type: "fill",
+        topic: "possessive-s",
+        prompt: "Complete: \"Where are you going after class?\" \"I'm going to ___ .\" (à casa do Rafa)",
+        accept: ["rafa's"],
+        explanation: "Rafa's = Rafa's house. É comum omitir \"house\" nessa estrutura."
+      },
+      {
+        id: "a9-fill-38",
+        type: "fill",
+        topic: "possessive-s",
+        prompt: "Responda com uma palavra só: \"Whose is this red cap?\" (é da Clara)",
+        accept: ["clara's"],
+        explanation: "Com nome de pessoa e sem substantivo depois: Clara's."
+      },
+      {
+        id: "a9-fill-39",
+        type: "fill",
+        topic: "possessive-s",
+        prompt: "Complete com 's ou ': \"My ___ flat is near the park.\" (dos meus pais: parents)",
+        accept: ["parents'"],
+        explanation: "Plural terminado em -s ganha só o apóstrofo: my parents' flat."
+      },
+      {
+        id: "a9-fill-40",
+        type: "fill",
+        topic: "possessive-s",
+        prompt: "Complete com 's ou ': \"The ___ books are on the table.\" (dos alunos: students)",
+        accept: ["students'"],
+        explanation: "Vários alunos → students'. Um aluno só seria the student's books."
+      },
+      {
+        id: "a9-multi-15",
+        type: "multi",
+        topic: "possessive-s",
+        prompt: "O trecho entre [ ] está bom? Se sim, digite ok. Se não, digite só o trecho corrigido.",
+        blanks: [
+          { label: "\"Do you have [the email of Marcos]?\"", accept: ["marcos's email", "marcos' email"] },
+          { label: "\"[The door of this room] is broken.\"", accept: ["ok"] },
+          { label: "\"[The boss of my wife] is very kind.\"", accept: ["my wife's boss"] },
+          { label: "\"Did you see [the new car of Sofia]?\"", accept: ["sofia's new car"] },
+          { label: "\"[The house of my grandparents] is old.\"", accept: ["my grandparents' house"] },
+          { label: "\"We parked at [the end of the road].\"", accept: ["ok"] },
+          { label: "\"[The favorite band of Lucas] is from Brazil.\"", accept: ["lucas's favorite band", "lucas' favorite band"] }
+        ],
+        explanation: "Pessoa → 's (my wife's boss), plural com -s → só o apóstrofo (my grandparents' house). Coisa e lugar → of (the door of this room, the end of the road)."
       }
     ],
 
@@ -775,6 +1402,139 @@
             options: ["their", "there", "they"],
             answer: "their",
             explanation: "\"Their\" = deles (possessivo). \"There\" = lá; \"they\" = eles (sujeito)."
+          }
+        ]
+      },
+      {
+        id: "a9-passage-3",
+        title: "A árvore da família de Dalva e Rui",
+        text:
+          "Dalva and Rui are married. They have three children: two sons, Caio and Teo, and a daughter, " +
+          "Nina. Nina is married to Igor. Nina and Igor have two children, a girl called Lara and a boy " +
+          "called Beto. Caio and Teo are not married.",
+        questions: [
+          {
+            id: "a9-r-12",
+            type: "multi",
+            topic: "possessive-adjectives",
+            prompt: "Use a árvore e complete com his, her ou their:",
+            blanks: [
+              { label: "\"I saw Nina with ___ husband, Igor.\"", accept: ["her"] },
+              { label: "\"I saw Igor with ___ wife, Nina.\"", accept: ["his"] },
+              { label: "\"I saw Caio with ___ brother, Teo.\"", accept: ["his"] },
+              { label: "\"I saw Nina with ___ brother, Caio.\"", accept: ["her"] },
+              { label: "\"I saw Nina with ___ parents.\"", accept: ["her"] },
+              { label: "\"I saw Dalva and Rui with ___ son, Teo.\"", accept: ["their"] },
+              { label: "\"I saw Lara and Beto with ___ parents.\"", accept: ["their"] }
+            ],
+            explanation: "Olhe só para quem vem antes de \"with\": esse é o dono. Igor → his wife; Nina → her brother; Dalva and Rui → their son."
+          },
+          {
+            id: "a9-r-13",
+            type: "multi",
+            topic: "possessive-s",
+            prompt: "Use a árvore e complete com a pessoa + 's:",
+            blanks: [
+              { label: "\"Rui is ___ husband.\"", accept: ["dalva's"] },
+              { label: "\"Nina is ___ wife.\"", accept: ["igor's"] },
+              { label: "\"Lara is ___ daughter.\" (a mãe dela)", accept: ["nina's"] },
+              { label: "\"Beto is ___ son.\" (o pai dele)", accept: ["igor's"] }
+            ],
+            explanation: "Pessoa + 's + relação de parentesco: Dalva's husband, Igor's wife."
+          },
+          {
+            id: "a9-r-14",
+            type: "multi",
+            topic: "possessive-s",
+            prompt: "Use a árvore e complete com a relação (daughter, grandmother, sister ou uncle):",
+            blanks: [
+              { label: "\"Caio is Lara's ___ .\"", accept: ["uncle"] },
+              { label: "\"Nina is Caio's ___ .\"", accept: ["sister"] },
+              { label: "\"Dalva is Beto's ___ .\"", accept: ["grandmother"] },
+              { label: "\"Nina is Rui's ___ .\"", accept: ["daughter"] }
+            ],
+            explanation: "Caio é irmão da mãe da Lara → uncle. Nina é irmã do Caio → sister. Dalva é mãe da mãe do Beto → grandmother. Nina é filha do Rui → daughter."
+          },
+          {
+            id: "a9-r-15",
+            type: "mc",
+            topic: "reading-pronouns",
+            prompt: "Who is Teo's sister?",
+            options: ["Nina", "Lara", "Dalva"],
+            answer: "Nina",
+            explanation: "Dalva e Rui têm dois filhos, Caio e Teo, e uma filha, Nina. Lara é sobrinha do Teo."
+          }
+        ]
+      },
+      {
+        id: "a9-passage-4",
+        title: "Vera e Joana no Chile",
+        text:
+          "Vera and Joana have known each other since school. Last July they went to Chile by themselves, " +
+          "without their families. Vera's suitcase was huge, but Joana's was very small, so Joana kept some " +
+          "of her clothes in Vera's. On the second day, Vera fell on the ice and hurt herself. Joana took " +
+          "her to a clinic and paid for the taxi. \"Don't blame yourself,\" the doctor said to Vera. \"This " +
+          "ice is dangerous.\" On the last night, they had dinner with some friends of Joana's from " +
+          "university, and one of them, Mateo, lent Vera his coat, because hers was wet. \"We really enjoyed " +
+          "ourselves,\" Vera says now. The two women still call each other every week.",
+        questions: [
+          {
+            id: "a9-r-16",
+            type: "mc",
+            topic: "reading-pronouns",
+            prompt: "Who had a very small suitcase?",
+            options: ["Joana", "Vera", "Both of them"],
+            answer: "Joana",
+            explanation: "\"Vera's suitcase was huge, but Joana's was very small\": Joana's = Joana's suitcase."
+          },
+          {
+            id: "a9-r-17",
+            type: "mc",
+            topic: "reflexive-pronouns",
+            prompt: "In the text, \"they went to Chile by themselves\" means they went...",
+            options: ["without other people", "with their families", "by plane"],
+            answer: "without other people",
+            explanation: "By + reflexivo = sozinhos. O próprio texto completa: \"without their families\"."
+          },
+          {
+            id: "a9-r-18",
+            type: "mc",
+            topic: "reading-pronouns",
+            prompt: "Who hurt herself on the ice?",
+            options: ["Vera", "Joana", "The doctor"],
+            answer: "Vera",
+            explanation: "\"Vera fell on the ice and hurt herself\": herself = a própria Vera."
+          },
+          {
+            id: "a9-r-19",
+            type: "mc",
+            topic: "possessive-pronouns",
+            prompt: "In \"Mateo lent Vera his coat, because hers was wet\", \"hers\" means...",
+            options: ["Vera's coat", "Joana's coat", "Mateo's coat"],
+            answer: "Vera's coat",
+            explanation: "\"His\" é o casaco do Mateo; \"hers\" é o casaco da Vera, que estava molhado."
+          },
+          {
+            id: "a9-r-20",
+            type: "mc",
+            topic: "reflexive-pronouns",
+            prompt: "\"The two women still call each other every week\" means...",
+            options: [
+              "Vera calls Joana, and Joana calls Vera.",
+              "Each woman calls herself.",
+              "They call other friends."
+            ],
+            answer: "Vera calls Joana, and Joana calls Vera.",
+            explanation: "Each other = uma à outra, a ação vai nos dois sentidos."
+          },
+          {
+            id: "a9-r-21",
+            type: "mc",
+            topic: "possessive-pronouns",
+            prompt: "\"some friends of Joana's\" means...",
+            options: ["friends that Joana has", "friends that Vera has", "Joana's family"],
+            answer: "friends that Joana has",
+            explanation: "A friend of + dono: a friend of Joana's, a friend of hers."
           }
         ]
       }
