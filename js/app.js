@@ -106,6 +106,34 @@
       })
       .join("");
 
+    // Colinha opcional (theory.table): { title, headers: [...], rows: [{ label, cells: [true|false|"texto"] }], note }
+    var cheat = "";
+    if (t.table) {
+      var tb = t.table;
+      var head = '<th class="border border-slate-200 bg-slate-100 px-2 py-1.5"></th>' +
+        tb.headers.map(function (h) {
+          return '<th class="border border-slate-200 bg-slate-100 px-2 py-1.5 font-semibold text-slate-700">' + escapeHtml(h) + "</th>";
+        }).join("");
+      var body = tb.rows.map(function (r) {
+        return "<tr>" +
+          '<th class="border border-slate-200 bg-emerald-50 px-2 py-1.5 font-semibold text-emerald-800 text-left whitespace-nowrap">' + escapeHtml(r.label) + "</th>" +
+          r.cells.map(function (c) {
+            var v = c === true ? '<span class="text-lg font-bold text-emerald-700">✓</span>'
+              : c === false ? '<span class="text-slate-300">—</span>'
+              : '<span class="text-slate-600">' + escapeHtml(String(c)) + "</span>";
+            return '<td class="border border-slate-200 px-2 py-1.5 text-center">' + v + "</td>";
+          }).join("") +
+          "</tr>";
+      }).join("");
+      cheat =
+        '<div class="mt-3">' +
+        (tb.title ? '<p class="mb-1 font-semibold text-slate-800">📝 ' + escapeHtml(tb.title) + "</p>" : "") +
+        '<div class="overflow-x-auto"><table class="w-full border-collapse text-sm">' +
+        "<thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
+        (tb.note ? '<p class="mt-1 text-xs text-slate-500">' + escapeHtml(tb.note) + "</p>" : "") +
+        "</div>";
+    }
+
     el("theory-panel").innerHTML =
       '<details class="group rounded-xl border border-slate-200 bg-white shadow-sm" open>' +
       '<summary class="cursor-pointer list-none px-4 py-3 font-semibold text-slate-900 flex items-center justify-between">' +
@@ -115,6 +143,7 @@
       "</summary>" +
       '<div class="px-4 pb-4 pt-1 text-sm">' +
       '<p class="text-slate-600">' + escapeHtml(t.explanation) + "</p>" +
+      cheat +
       '<ul class="mt-3 divide-y divide-slate-100 text-sm">' + examples + "</ul>" +
       '<ul class="mt-3 space-y-1 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">' + tips + "</ul>" +
       "</div></details>";

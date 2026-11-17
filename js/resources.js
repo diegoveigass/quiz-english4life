@@ -59,6 +59,13 @@
       ]
     },
     // Aula 8: sites de listening indicados na pasta da aula (aula.txt).
+    // Aula 11: link indicado na pasta da aula (aux.txt).
+    "indefinite-pronouns": {
+      label: "Pronomes indefinidos (something, anybody, nothing, everywhere)",
+      links: [
+        { title: "Indefinite pronouns (British Council LearnEnglish — indicado na aula)", url: "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/indefinite-pronouns", type: "leitura" }
+      ]
+    },
     "pronouns": {
       label: "Pronomes (sujeito, objeto, possessivos, reflexivos) e this/that",
       links: [
@@ -86,6 +93,14 @@
 
   // Mapeia cada tag de tópico usada nas perguntas para um grupo de recursos acima.
   window.QUIZ_TOPIC_RESOURCE_MAP = {
+    "indefinite-some": "indefinite-pronouns",
+    "indefinite-any": "indefinite-pronouns",
+    "indefinite-no": "indefinite-pronouns",
+    "indefinite-every": "indefinite-pronouns",
+    "indefinite-meaning": "indefinite-pronouns",
+    "indefinite-singular-verb": "indefinite-pronouns",
+    "indefinite-else-adjective": "indefinite-pronouns",
+    "reading-indefinite": "indefinite-pronouns",
     "to-be-affirmative": "to-be",
     "to-be-negative": "to-be",
     "to-be-question": "to-be",
@@ -164,6 +179,14 @@
 
   // Rótulo amigável (PT-BR) de cada tag de tópico, usado nos painéis de desempenho e no resumo.
   window.QUIZ_TOPIC_LABELS = {
+    "indefinite-some": "Some- em frases afirmativas (something, somebody, somewhere)",
+    "indefinite-any": "Any- em negativas e perguntas (anything, anybody, anywhere)",
+    "indefinite-no": "No- com verbo afirmativo (nothing, nobody, nowhere) — sem dupla negativa",
+    "indefinite-every": "Every- (everything, everybody, everywhere)",
+    "indefinite-meaning": "Coisa, pessoa ou lugar (-thing, -body/-one, -where)",
+    "indefinite-singular-verb": "Verbo no singular (Everyone is, Nothing was)",
+    "indefinite-else-adjective": "Else e adjetivo depois (something new, somewhere else)",
+    "reading-indefinite": "Leitura com pronomes indefinidos",
     "to-be-affirmative": "To be — afirmativa",
     "to-be-negative": "To be — negativa",
     "to-be-question": "To be — pergunta",
