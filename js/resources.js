@@ -59,6 +59,14 @@
       ]
     },
     // Aula 8: sites de listening indicados na pasta da aula (aula.txt).
+    // Aula 12: links indicados na pasta da aula (aux.txt).
+    "there-is-are": {
+      label: "There is / There are (e there x it)",
+      links: [
+        { title: "There is, there are / there was, there were — Test-English (indicado na aula)", url: "https://test-english.com/grammar-points/a1/there-is-there-are/", type: "exercício" },
+        { title: "There is / There are — ELLLO Beginner A1 (indicado na aula)", url: "https://www.elllo.org/class/A1/A1-21-There-is-There-are.html", type: "áudio" }
+      ]
+    },
     // Aula 11: link indicado na pasta da aula (aux.txt).
     "indefinite-pronouns": {
       label: "Pronomes indefinidos (something, anybody, nothing, everywhere)",
@@ -93,6 +101,16 @@
 
   // Mapeia cada tag de tópico usada nas perguntas para um grupo de recursos acima.
   window.QUIZ_TOPIC_RESOURCE_MAP = {
+    "there-is-are": "there-is-are",
+    "there-vs-have": "there-is-are",
+    "there-negative": "there-is-are",
+    "there-question": "there-is-are",
+    "there-vs-it": "there-is-are",
+    "there-prepositions": "there-is-are",
+    "there-was-were": "there-is-are",
+    "there-error": "there-is-are",
+    "listening-there": "there-is-are",
+    "reading-there": "there-is-are",
     "indefinite-some": "indefinite-pronouns",
     "indefinite-any": "indefinite-pronouns",
     "indefinite-no": "indefinite-pronouns",
@@ -179,6 +197,16 @@
 
   // Rótulo amigável (PT-BR) de cada tag de tópico, usado nos painéis de desempenho e no resumo.
   window.QUIZ_TOPIC_LABELS = {
+    "there-is-are": "There is x there are (singular/incontável x plural)",
+    "there-vs-have": "\"Tem\" = there is, não have",
+    "there-negative": "Negativa (there isn't / aren't any, there's nothing)",
+    "there-question": "Pergunta e resposta curta (Is there...? Yes, there is.)",
+    "there-vs-it": "There x it (primeira menção x algo já mencionado)",
+    "there-prepositions": "Descrever um cômodo (preposições de lugar)",
+    "there-was-were": "There was / there were (passado)",
+    "there-error": "Achar o erro com there is/are",
+    "listening-there": "Listening — there is/are e lugares",
+    "reading-there": "Leitura com there is/are",
     "indefinite-some": "Some- em frases afirmativas (something, somebody, somewhere)",
     "indefinite-any": "Any- em negativas e perguntas (anything, anybody, anywhere)",
     "indefinite-no": "No- com verbo afirmativo (nothing, nobody, nowhere) — sem dupla negativa",
