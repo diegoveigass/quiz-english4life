@@ -464,7 +464,7 @@
         type: "fill",
         topic: "error-correction",
         prompt: "Corrija a frase e digite-a inteira: \"Which gate your flight is boarding at?\"",
-        accept: ["which gate is your flight boarding at"],
+        accept: ["which gate is your flight boarding at", "at which gate is your flight boarding"],
         explanation: "Ordem da pergunta: question word + is + sujeito + verbo-ing. Which gate is your flight boarding at?"
       },
 

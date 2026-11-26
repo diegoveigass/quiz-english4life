@@ -577,8 +577,8 @@
         type: "fill",
         topic: "error-correction",
         prompt: "Corrija a frase e digite-a inteira: \"Did you packed your bag yourself?\"",
-        accept: ["did you pack your bag yourself"],
-        explanation: "Com o auxiliar \"did\", o verbo principal volta para a forma base: Did you pack (não packed)."
+        accept: ["did you pack your bag yourself", "have you packed your bag yourself"],
+        explanation: "Com o auxiliar \"did\", o verbo principal volta para a forma base: Did you pack (não packed). Trocar did por have também corrige: Have you packed your bag yourself?"
       },
 
       // ---------- Tradução PT → EN ----------

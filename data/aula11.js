@@ -505,8 +505,8 @@
         type: "fill",
         topic: "indefinite-no",
         prompt: "Corrija a palavra errada (escreva só a palavra certa): \"There wasn't nobody at the bus stop.\"",
-        accept: ["anybody", "anyone"],
-        explanation: "wasn't + nobody = dupla negativa. Com wasn't → anybody/anyone."
+        accept: ["anybody", "anyone", "was"],
+        explanation: "wasn't + nobody = dupla negativa. Duas correções valem: trocar nobody → anybody/anyone (\"There wasn't anybody\") ou trocar wasn't → was (\"There was nobody\")."
       },
       {
         id: "a11-mc-31",

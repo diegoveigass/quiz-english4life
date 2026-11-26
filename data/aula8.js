@@ -500,9 +500,9 @@
         type: "mc",
         topic: "error-pronouns",
         prompt: "Qual frase está CORRETA?",
-        options: ["The dog is eating its food.", "The dog is eating it's food.", "The dog is eating their food."],
+        options: ["The dog is eating its food.", "The dog is eating it's food.", "The dog is eating it food."],
         answer: "The dog is eating its food.",
-        explanation: "Possessivo de it = its (sem apóstrofo). It's = it is."
+        explanation: "Possessivo de it = its (sem apóstrofo). It's = it is, e \"it\" sozinho não é possessivo."
       },
       {
         id: "a8-mc-33",

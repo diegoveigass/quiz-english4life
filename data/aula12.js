@@ -706,8 +706,8 @@
         type: "fill",
         topic: "there-error",
         prompt: "Corrija a palavra errada (escreva só a palavra certa): \"There isn't nobody in the office.\"",
-        accept: ["anybody", "anyone"],
-        explanation: "isn't + nobody = dupla negativa. Com isn't → anybody/anyone (ou \"There's nobody\")."
+        accept: ["anybody", "anyone", "is", "'s"],
+        explanation: "isn't + nobody = dupla negativa. Duas correções valem: trocar nobody → anybody/anyone (\"There isn't anybody\") ou trocar isn't → is (\"There is nobody\")."
       },
 
       // ---------- tradução ----------
