@@ -67,6 +67,13 @@
         { title: "There is / There are — ELLLO Beginner A1 (indicado na aula)", url: "https://www.elllo.org/class/A1/A1-21-There-is-There-are.html", type: "áudio" }
       ]
     },
+    // Aula 13: link indicado na pasta da aula (aux.txt).
+    "be-past": {
+      label: "Verbo to be: presente x passado (am/is/are, was/were)",
+      links: [
+        { title: "Verb to be, present and past — exercício (English-Room, indicado na aula)", url: "https://www.english-room.com/grammar/isamarewaswere_1.htm", type: "exercício" }
+      ]
+    },
     // Aula 11: link indicado na pasta da aula (aux.txt).
     "indefinite-pronouns": {
       label: "Pronomes indefinidos (something, anybody, nothing, everywhere)",
@@ -101,6 +108,16 @@
 
   // Mapeia cada tag de tópico usada nas perguntas para um grupo de recursos acima.
   window.QUIZ_TOPIC_RESOURCE_MAP = {
+    "be-present-vs-past": "be-past",
+    "was-were-affirmative": "be-past",
+    "was-were-negative": "be-past",
+    "was-were-question": "be-past",
+    "be-past-continuous": "be-past",
+    "be-age-born-feelings": "be-past",
+    "there-past-vs-present": "there-is-are",
+    "was-were-error": "be-past",
+    "listening-was-were": "be-past",
+    "reading-was-were": "be-past",
     "there-is-are": "there-is-are",
     "there-vs-have": "there-is-are",
     "there-negative": "there-is-are",
@@ -197,6 +214,16 @@
 
   // Rótulo amigável (PT-BR) de cada tag de tópico, usado nos painéis de desempenho e no resumo.
   window.QUIZ_TOPIC_LABELS = {
+    "be-present-vs-past": "To be: presente x passado (am/is/are x was/were)",
+    "was-were-affirmative": "Was x were (afirmativa)",
+    "was-were-negative": "Wasn't x weren't (negativa)",
+    "was-were-question": "Perguntas e respostas curtas com was/were",
+    "be-past-continuous": "Was/were + -ing (estava fazendo)",
+    "be-age-born-feelings": "To be onde o português usa outro verbo (idade, nascer, frio, fome)",
+    "there-past-vs-present": "There is/are x there was/were",
+    "was-were-error": "Achar o erro com to be no presente e no passado",
+    "listening-was-were": "Listening — to be no presente e no passado",
+    "reading-was-were": "Leitura com to be no presente e no passado",
     "there-is-are": "There is x there are (singular/incontável x plural)",
     "there-vs-have": "\"Tem\" = there is, não have",
     "there-negative": "Negativa (there isn't / aren't any, there's nothing)",
