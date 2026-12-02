@@ -9,7 +9,7 @@ Dê duplo-clique em `index.html` (ou abra pelo navegador: `Arquivo > Abrir arqui
 instalar nada, não precisa de servidor.
 
 Funciona melhor no **Chrome ou Edge** (por causa do botão "Verificar pasta do curso" — veja abaixo).
-Em outros navegadores o quiz funciona normal, só essa checagem automática de pastas não aparece.
+Em outros navegadores o quiz funciona normal; para checar pastas, use "Ler a pasta de outro jeito".
 
 ## O que cada aba tem
 
@@ -29,6 +29,8 @@ Em outros navegadores o quiz funciona normal, só essa checagem automática de p
 2. Clique em **"Verificar pasta do curso"** no topo do app. Na primeira vez, ele vai pedir para você
    selecionar a pasta `Ingles - English4Life` (a pasta que contém `quiz-app` e as pastas `aula_*`) —
    autorize o acesso de leitura. Da próxima vez ele tenta lembrar dessa permissão.
+   Se a leitura travar, for negada ou a pasta estiver errada, use **"Escolher outra pasta"** ou
+   **"Ler a pasta de outro jeito"** (não depende da permissão salva e serve para outros navegadores).
 3. O app varre as subpastas `aula_*` e mostra quais já têm exercícios e quais são novas ("🆕 pendente").
 4. Para cada aula pendente, clique em **"Copiar prompt para o Claude"** e cole numa conversa aqui no
    Claude Code (na pasta do curso). Eu leio os arquivos daquela aula e crio `data/aulaN.js` seguindo o
@@ -61,6 +63,6 @@ quiz-app/
 
 - O progresso salvo (localStorage) e a permissão de pasta ficam no navegador em que você usa o app —
   não sincronizam entre navegadores/computadores diferentes.
-- A detecção automática de pastas novas depende da File System Access API, disponível no Chrome e Edge.
+- Lembrar a pasta do curso entre visitas depende da File System Access API, disponível no Chrome e Edge.
 - A geração do conteúdo de uma aula nova (teoria + perguntas) é feita pelo Claude a partir dos
   documentos daquela aula — o app não inventa exercícios sozinho, só detecta que uma aula chegou.

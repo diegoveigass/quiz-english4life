@@ -653,6 +653,24 @@
     el("scan-panel").classList.toggle("hidden", !visible);
   }
 
+  // Botões de saída da varredura: escolher outra pasta, ou usar a seleção simples de pasta do
+  // navegador, que não depende da permissão salva e funciona também sem a File System Access API.
+  function scanActionsHtml() {
+    var btn = "rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100";
+    return (
+      '<div class="mt-3 flex flex-wrap gap-2">' +
+      (FolderWatcher.isSupported() ? '<button type="button" id="scan-repick-btn" class="' + btn + '">📁 Escolher outra pasta</button>' : "") +
+      '<button type="button" id="scan-alt-btn" class="' + btn + '">📂 Ler a pasta de outro jeito</button></div>'
+    );
+  }
+
+  function wireScanActions() {
+    var repick = el("scan-repick-btn");
+    if (repick) repick.addEventListener("click", function () { startScan(true); });
+    var alt = el("scan-alt-btn");
+    if (alt) alt.addEventListener("click", scanWithInput);
+  }
+
   function renderScanLog(lines, inProgress, pendingList) {
     setScanPanelVisible(true);
     var logHtml = lines
@@ -695,7 +713,8 @@
       pendingHtml +
       (inProgress
         ? ""
-        : '<p class="mt-3 text-xs text-slate-400">Peça pra mim (Claude) gerar os exercícios de cada aula pendente — cole o prompt copiado numa conversa aqui no Claude Code.</p>');
+        : '<p class="mt-3 text-xs text-slate-400">Peça pra mim (Claude) gerar os exercícios de cada aula pendente — cole o prompt copiado numa conversa aqui no Claude Code.</p>' + scanActionsHtml());
+    wireScanActions();
 
     Array.prototype.forEach.call(el("scan-panel").querySelectorAll(".copy-prompt-btn"), function (btn) {
       btn.addEventListener("click", function () {
@@ -715,7 +734,8 @@
 
   function renderScanMessage(msg) {
     setScanPanelVisible(true);
-    el("scan-panel").innerHTML = '<p class="text-sm text-slate-600">' + escapeHtml(msg) + "</p>";
+    el("scan-panel").innerHTML = '<p class="text-sm text-slate-600">' + escapeHtml(msg) + "</p>" + scanActionsHtml();
+    wireScanActions();
   }
 
   function setScanningUi(scanning) {
@@ -725,50 +745,98 @@
     el("scan-hint").textContent = scanning ? "Lendo pastas..." : "";
   }
 
-  function handleScanClick() {
-    if (state.scanning) return;
+  // Cada varredura tem um número: se outra começar, o que a anterior ainda responder é ignorado.
+  var scanRun = 0;
+
+  function knownFolders() {
+    return state.aulas.map(function (a) {
+      return a.folder;
+    });
+  }
+
+  function showWrongFolder(folderName) {
+    renderScanMessage(
+      'A pasta "' + folderName + '" não tem nenhuma subpasta aula_*. Escolha a pasta do curso ' +
+        "(Ingles - English4Life), aquela que contém quiz-app e as pastas aula_*."
+    );
+  }
+
+  function startScan(forcePick) {
+    if (state.scanning && !forcePick) return;
     if (!FolderWatcher.isSupported()) {
       renderScanMessage(
-        "Seu navegador não tem suporte a essa checagem automática de pastas (funciona no Chrome ou Edge, no computador). " +
-          "Sem problema: quando adicionar uma aula nova, é só me pedir aqui no Claude Code pra gerar os exercícios dela."
+        "Seu navegador não tem a checagem automática de pastas (Chrome e Edge têm). " +
+          'Use "Ler a pasta de outro jeito" para verificar mesmo assim.'
       );
       return;
     }
 
+    var run = ++scanRun;
+    function isCurrent() {
+      return run === scanRun;
+    }
     setScanningUi(true);
-    var knownFolders = state.aulas.map(function (a) {
-      return a.folder;
-    });
 
-    Promise.resolve()
-      .then(function () {
-        return FolderWatcher.getSavedHandle();
-      })
-      .then(function (handle) {
-        return handle || FolderWatcher.pickCourseFolder();
-      })
-      .then(function (handle) {
-        return FolderWatcher.ensurePermission(handle).then(function (ok) {
-          if (!ok) throw new Error("Permissão de acesso à pasta não foi concedida.");
-          return handle;
+    Promise.resolve(forcePick ? null : FolderWatcher.getSavedHandle())
+      .then(function (saved) {
+        if (!saved) return FolderWatcher.pickCourseFolder();
+        renderScanMessage(
+          'Esperando você autorizar a leitura de "' + saved.name + '" no aviso do navegador. ' +
+            "Se o aviso não aparecer, use um dos botões abaixo."
+        );
+        return FolderWatcher.ensurePermission(saved).then(function (ok) {
+          if (ok) return saved;
+          if (!isCurrent()) return null;
+          return FolderWatcher.forgetHandle().then(function () {
+            throw new Error("o navegador não liberou a leitura da pasta salva");
+          });
         });
       })
       .then(function (handle) {
+        if (!handle || !isCurrent()) return;
         var lines = [];
         renderScanLog(lines, true);
-        return FolderWatcher.scanCourseFolder(handle, knownFolders, function (evt) {
+        return FolderWatcher.scanCourseFolder(handle, knownFolders(), function (evt) {
           lines.push(evt);
-          renderScanLog(lines, true);
+          if (isCurrent()) renderScanLog(lines, true);
         }).then(function (pending) {
-          renderScanLog(lines, false, pending);
+          if (!isCurrent()) return;
+          if (lines.length) return renderScanLog(lines, false, pending);
+          return FolderWatcher.forgetHandle().then(function () {
+            showWrongFolder(handle.name);
+          });
         });
       })
       .catch(function (err) {
-        renderScanMessage("Não foi possível verificar a pasta (" + (err && err.message ? err.message : "operação cancelada") + ").");
+        if (!isCurrent()) return;
+        // Pasta salva que foi movida, renomeada ou apagada: não adianta insistir nela.
+        if (err && err.name === "NotFoundError") FolderWatcher.forgetHandle();
+        var reason = err && err.name === "AbortError" ? "seleção cancelada" : (err && err.message) || "erro desconhecido";
+        renderScanMessage("Não foi possível verificar a pasta (" + reason + ").");
       })
       .finally(function () {
-        setScanningUi(false);
+        if (isCurrent()) setScanningUi(false);
       });
+  }
+
+  function scanWithInput() {
+    var input = document.createElement("input");
+    input.type = "file";
+    input.webkitdirectory = true;
+    input.addEventListener("change", function () {
+      if (!input.files.length) return;
+      scanRun += 1; // encerra uma varredura que ainda esteja esperando permissão
+      setScanningUi(false);
+      var lines = FolderWatcher.scanFileList(input.files, knownFolders());
+      if (!lines.length) {
+        showWrongFolder((input.files[0].webkitRelativePath || "").split("/")[0]);
+        return;
+      }
+      renderScanLog(lines, false, lines.filter(function (l) {
+        return l.status === "pending";
+      }));
+    });
+    input.click();
   }
 
   // ---------- Boot ----------
@@ -784,6 +852,6 @@
     renderTheory();
     renderQuizPanel();
     renderPerformancePanel();
-    el("scan-btn").addEventListener("click", handleScanClick);
+    el("scan-btn").addEventListener("click", function () { startScan(false); });
   });
 })();

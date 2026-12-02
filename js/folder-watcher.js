@@ -61,13 +61,21 @@
     });
   }
 
+  // Esquece a pasta salva, para a próxima verificação perguntar de novo em vez de insistir nela.
+  function forgetHandle() {
+    return idbSet(HANDLE_KEY, null).catch(function () {});
+  }
+
   function pickCourseFolder() {
     return window
       .showDirectoryPicker({ id: "english4life-course", mode: "read" })
       .then(function (handle) {
-        return idbSet(HANDLE_KEY, handle).then(function () {
-          return handle;
-        });
+        // Se não der para lembrar da pasta, a leitura de agora continua valendo.
+        return idbSet(HANDLE_KEY, handle)
+          .catch(function () {})
+          .then(function () {
+            return handle;
+          });
       });
   }
 
@@ -116,11 +124,29 @@
     })();
   }
 
+  // Alternativa sem File System Access API: recebe os arquivos de um <input webkitdirectory> e
+  // separa as pastas de aula pelo caminho ("Ingles - English4Life/aula_13_30_11_26/aux.txt").
+  function scanFileList(fileList, knownFolderNames) {
+    var filesByFolder = {};
+    Array.prototype.forEach.call(fileList, function (file) {
+      var parts = (file.webkitRelativePath || "").split("/");
+      if (parts.length < 3 || !/^aula[_-]/i.test(parts[1])) return;
+      if (!filesByFolder[parts[1]]) filesByFolder[parts[1]] = [];
+      if (parts.length === 3) filesByFolder[parts[1]].push(parts[2]);
+    });
+    return Object.keys(filesByFolder).map(function (name) {
+      var known = knownFolderNames.indexOf(name) !== -1;
+      return { status: known ? "known" : "pending", name: name, files: filesByFolder[name] };
+    });
+  }
+
   window.FolderWatcher = {
     isSupported: isSupported,
     getSavedHandle: getSavedHandle,
+    forgetHandle: forgetHandle,
     pickCourseFolder: pickCourseFolder,
     ensurePermission: ensurePermission,
-    scanCourseFolder: scanCourseFolder
+    scanCourseFolder: scanCourseFolder,
+    scanFileList: scanFileList
   };
 })();
