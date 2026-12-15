@@ -67,6 +67,17 @@
         { title: "There is / There are — ELLLO Beginner A1 (indicado na aula)", url: "https://www.elllo.org/class/A1/A1-21-There-is-There-are.html", type: "áudio" }
       ]
     },
+    // Aula 14: links indicados na pasta da aula (aux.txt).
+    "past-tenses": {
+      label: "Passado: simple past, past continuous e used to",
+      links: [
+        { title: "Past continuous — lição e listening (ESL-Lab, indicado na aula)", url: "https://www.esl-lab.com/grammar/past-continuous/", type: "áudio" },
+        { title: "Past continuous positive and negative — exercício (Perfect English Grammar, indicado na aula)", url: "https://www.perfect-english-grammar.com/past-continuous-exercise-1.html", type: "exercício" },
+        { title: "Ice breaks under a car — notícia nível 2 (News in Levels, indicado na aula)", url: "https://www.newsinlevels.com/products/ice-breaks-under-a-car-level-2/", type: "leitura" },
+        { title: "Baby boards a bus alone — notícia nível 2 (News in Levels, indicado na aula)", url: "https://www.newsinlevels.com/products/baby-boards-a-bus-alone-level-2/", type: "leitura" },
+        { title: "Children stop a bus — notícia nível 3 (News in Levels, indicado na aula)", url: "https://www.newsinlevels.com/products/children-stop-a-bus-level-3/", type: "leitura" }
+      ]
+    },
     // Aula 13: link indicado na pasta da aula (aux.txt).
     "be-past": {
       label: "Verbo to be: presente x passado (am/is/are, was/were)",
@@ -108,6 +119,18 @@
 
   // Mapeia cada tag de tópico usada nas perguntas para um grupo de recursos acima.
   window.QUIZ_TOPIC_RESOURCE_MAP = {
+    "past-simple-regular": "past-tenses",
+    "past-simple-spelling": "past-tenses",
+    "past-simple-irregular": "past-tenses",
+    "past-negative-question": "past-tenses",
+    "past-continuous-form": "past-tenses",
+    "past-continuous-question": "past-tenses",
+    "past-continuous-vs-simple": "past-tenses",
+    "used-to": "past-tenses",
+    "past-error": "past-tenses",
+    "past-translation": "past-tenses",
+    "listening-past": "past-tenses",
+    "reading-past": "past-tenses",
     "be-present-vs-past": "be-past",
     "was-were-affirmative": "be-past",
     "was-were-negative": "be-past",
@@ -214,6 +237,18 @@
 
   // Rótulo amigável (PT-BR) de cada tag de tópico, usado nos painéis de desempenho e no resumo.
   window.QUIZ_TOPIC_LABELS = {
+    "past-simple-regular": "Simple past regular (-ed)",
+    "past-simple-spelling": "Ortografia do -ed (danced, studied, stopped)",
+    "past-simple-irregular": "Simple past irregular (went, bought, left…)",
+    "past-negative-question": "Didn't / Did…? (negativa, pergunta e resposta curta)",
+    "past-continuous-form": "Past continuous (was/were + -ing)",
+    "past-continuous-question": "Perguntas no past continuous (What were you doing?)",
+    "past-continuous-vs-simple": "Past continuous x simple past (when / while)",
+    "used-to": "Used to (hábito do passado que acabou)",
+    "past-error": "Achar o erro com verbos no passado",
+    "past-translation": "Tradução PT→EN com verbos no passado",
+    "listening-past": "Listening — passado",
+    "reading-past": "Leitura de notícias no passado",
     "be-present-vs-past": "To be: presente x passado (am/is/are x was/were)",
     "was-were-affirmative": "Was x were (afirmativa)",
     "was-were-negative": "Wasn't x weren't (negativa)",
