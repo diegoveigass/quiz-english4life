@@ -56,8 +56,13 @@
 
   // ---------- Abas ----------
 
+  function isVacationActive() {
+    return !!window.Vacation && state.activeAulaId === Vacation.id;
+  }
+
   function renderTabs() {
-    var html = state.aulas
+    var tabs = window.Vacation ? [{ id: Vacation.id, label: Vacation.label }].concat(state.aulas) : state.aulas;
+    var html = tabs
       .map(function (aula) {
         var active = aula.id === state.activeAulaId;
         var cls = active
@@ -79,17 +84,23 @@
   }
 
   function selectAula(id) {
+    stopSpeak();
     state.activeAulaId = id;
     state.session = null;
     renderTabs();
     renderTheory();
-    renderQuizPanel();
+    if (isVacationActive()) Vacation.goHome();
+    else renderQuizPanel();
     renderPerformancePanel();
   }
 
   // ---------- Teoria ----------
 
   function renderTheory() {
+    if (isVacationActive()) {
+      el("theory-panel").innerHTML = "";
+      return;
+    }
     var aula = getActiveAula();
     var t = aula.theory;
     var examples = t.examples
@@ -152,9 +163,19 @@
   // ---------- Quiz ----------
 
   function startQuiz(aula) {
-    var queue = QuizEngine.buildPlayQueue(aula);
+    startSession(QuizEngine.buildPlayQueue(aula), null);
+  }
+
+  // Rodada montada por outra aba (Férias): buildQueue é chamado de novo no "Refazer". Cada item da
+  // fila pode trazer aulaId, para o acerto contar no histórico da aula de onde a pergunta veio.
+  function startCustomQueue(buildQueue, title, onFinish) {
+    startSession(buildQueue(), { buildQueue: buildQueue, title: title, onFinish: onFinish });
+  }
+
+  function startSession(queue, custom) {
     state.session = {
       queue: queue,
+      custom: custom,
       index: 0,
       results: [],
       answered: false,
@@ -223,7 +244,7 @@
     session.lastParts = result.parts || null;
     session.lastUserAnswer = userAnswer;
     session.results.push({ topic: q.topic, correct: result.correct });
-    ProgressStore.recordAnswer(state.activeAulaId, q.topic, result.correct);
+    ProgressStore.recordAnswer(item.aulaId || state.activeAulaId, q.topic, result.correct);
     renderQuizPanel();
     renderPerformancePanel();
   }
@@ -235,14 +256,20 @@
     session.showTranscript = false;
     session.selected = null;
     session.inputValue = "";
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeak();
     if (session.index < session.queue.length) prepareCurrentOptions();
+    else if (session.custom) session.custom.onFinish();
     renderQuizPanel();
   }
 
   function renderQuizPanel() {
     var aula = getActiveAula();
     var session = state.session;
+
+    if (!session && isVacationActive()) {
+      Vacation.render();
+      return;
+    }
 
     if (!session) {
       // O banco da aula costuma ser maior que uma rodada: a tela avisa quantas perguntas
@@ -360,15 +387,26 @@
     );
   }
 
+  // Uma fala por frase: as vozes online do Chrome cortam falas longas (uns 15 s) no meio.
+  // speaking guarda as falas, senão o navegador pode descartá-las antes de tocar.
+  var speaking = [];
+
   function speak(text, rate) {
     if (!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = rate;
     var voice = pickEnglishVoice();
-    if (voice) u.voice = voice;
-    window.speechSynthesis.speak(u);
+    speaking = (String(text).match(/[^.!?]+[.!?]*["”]?\s*/g) || [text]).map(function (sentence) {
+      var u = new SpeechSynthesisUtterance(sentence.trim());
+      u.lang = "en-US";
+      u.rate = rate;
+      if (voice) u.voice = voice;
+      return u;
+    });
+    speaking.forEach(function (u) { window.speechSynthesis.speak(u); });
+  }
+
+  function stopSpeak() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
   }
 
   function wireListenControls(text) {
@@ -608,21 +646,33 @@
 
     el("quiz-panel").innerHTML =
       '<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">' +
-      '<p class="text-sm text-slate-400">Resultado — ' + escapeHtml(aula.label) + "</p>" +
+      '<p class="text-sm text-slate-400">Resultado — ' + escapeHtml(session.custom ? session.custom.title : aula.label) + "</p>" +
       '<p class="mt-1 text-2xl font-bold text-slate-900">' + mood + " " + correct + "/" + total + " (" + pct + "%)</p>" +
       '<ul class="mt-4 divide-y divide-slate-100">' + topicRows + "</ul>" +
       resourcesHtml +
+      (session.custom ? '<button id="back-btn" class="mr-2 mt-5 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100">← Voltar ao treino</button>' : "") +
       '<button id="retry-btn" class="mt-5 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">🔁 Refazer (perguntas embaralhadas)</button>' +
       "</div>";
 
     el("retry-btn").addEventListener("click", function () {
-      startQuiz(aula);
+      if (session.custom) startCustomQueue(session.custom.buildQueue, session.custom.title, session.custom.onFinish);
+      else startQuiz(aula);
     });
+    if (session.custom) {
+      el("back-btn").addEventListener("click", function () {
+        state.session = null;
+        Vacation.goHome();
+      });
+    }
   }
 
   // ---------- Desempenho histórico ----------
 
   function renderPerformancePanel() {
+    if (isVacationActive()) {
+      el("performance-panel").innerHTML = "";
+      return;
+    }
     var aula = getActiveAula();
     var topics = allTopicsForAula(aula);
     var rows = topics
@@ -846,7 +896,19 @@
       el("tabs").innerHTML = '<p class="text-sm text-slate-500">Nenhuma aula carregada ainda.</p>';
       return;
     }
-    state.activeAulaId = state.aulas[0].id;
+    if (window.Vacation) {
+      Vacation.init({
+        el: el,
+        escapeHtml: escapeHtml,
+        speak: speak,
+        stopSpeak: stopSpeak,
+        startQueue: startCustomQueue,
+        isIdle: function () { return isVacationActive() && !state.session; },
+        aulas: state.aulas
+      });
+    }
+    // Durante as férias o app já abre no treino do dia; depois disso, volta a abrir na Aula 1.
+    state.activeAulaId = window.Vacation && Vacation.isActivePeriod() ? Vacation.id : state.aulas[0].id;
     ProgressStore.migrateLegacyIfNeeded(buildTopicOwnerMap());
     renderTabs();
     renderTheory();

@@ -23,6 +23,16 @@ Em outros navegadores o quiz funciona normal; para checar pastas, use "Ler a pas
 - Um resumo no final com pontuação, temas que você errou e sugestões reais de vídeo/exercício por tema.
 - Um painel de desempenho histórico por tema (fica salvo no navegador, mesmo depois de fechar).
 
+## Aba Férias (21/12/2026 a 31/01/2027)
+
+Durante as férias o app abre nesta aba, com o treino do dia em quatro blocos: aquecimento (6 questões
+misturadas das aulas, puxando o que você mais erra), flashcards (5 palavras novas + revisão espaçada),
+leitura ou escuta, e uma atividade em dupla num só celular. Um bloco já conta como dia feito. O
+"Treino livre" abre todos os flashcards e atividades fora do calendário.
+
+O conteúdo fica em `data/ferias.js` (temas, 14 baralhos, textos, áudios e atividades) e a lógica em
+`js/vacation.js`. O que já foi feito e as cartas a revisar ficam no localStorage deste navegador.
+
 ## Como adicionar uma aula nova (ex.: `aula_4_07_09_26`)
 
 1. Crie a pasta normal com os PDFs/imagens da aula, do lado de fora de `quiz-app/` (como já faz hoje).

@@ -119,6 +119,9 @@
 
   // Mapeia cada tag de tópico usada nas perguntas para um grupo de recursos acima.
   window.QUIZ_TOPIC_RESOURCE_MAP = {
+    "vacation-vocab": "vocabulary",
+    "vacation-reading": "vocabulary",
+    "vacation-listening": "listening-a1",
     "past-simple-regular": "past-tenses",
     "past-simple-spelling": "past-tenses",
     "past-simple-irregular": "past-tenses",
@@ -237,6 +240,9 @@
 
   // Rótulo amigável (PT-BR) de cada tag de tópico, usado nos painéis de desempenho e no resumo.
   window.QUIZ_TOPIC_LABELS = {
+    "vacation-vocab": "Férias: vocabulário dos flashcards",
+    "vacation-reading": "Férias: leitura",
+    "vacation-listening": "Férias: escuta",
     "past-simple-regular": "Simple past regular (-ed)",
     "past-simple-spelling": "Ortografia do -ed (danced, studied, stopped)",
     "past-simple-irregular": "Simple past irregular (went, bought, left…)",
