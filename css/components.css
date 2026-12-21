@@ -103,7 +103,7 @@ a.row:hover, button.row:hover { background: var(--sunken); }
 .choice input:checked { border: .375rem solid var(--pen); }
 .choice input:focus-visible { outline: none; }
 .choice:has(input:focus-visible) { outline: 3px solid var(--pen); outline-offset: 2px; }
-.choice:has(input:checked) { border-color: var(--pen); background: var(--pen-tint); }
+.choice:has(input:checked):not(.is-right, .is-wrong) { border-color: var(--pen); background: var(--pen-tint); }
 .choice > span { flex: 1; }
 .choice.is-right { border-color: var(--right); background: var(--right-tint); color: var(--right); font-weight: 700; }
 .choice.is-wrong { border-color: var(--wrong); background: var(--wrong-tint); color: var(--wrong); }
@@ -128,6 +128,7 @@ a.row:hover, button.row:hover { background: var(--sunken); }
 .gap.is-right { background: var(--right-tint); color: var(--right); }
 .gap.is-wrong { background: var(--wrong-tint); color: var(--wrong); text-decoration: line-through; }
 .passage { margin-bottom: 1.25rem; padding: 0 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.passage .fold { border-bottom: 0; }
 .passage-text { white-space: pre-line; }
 .listen { margin-bottom: 1.25rem; }
 .part { padding: .75rem 0; border-bottom: 1px solid var(--line); }

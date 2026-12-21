@@ -35,6 +35,11 @@
     });
   }
 
+  // Títulos: segura "-ed" e "-ing" inteiros, sem quebrar a linha depois do hífen.
+  function title(str) {
+    return esc(str).replace(/(^|[\s(])-(?=\S)/g, "$1-\u2060");
+  }
+
   // Trecho em inglês: o leitor de tela troca a pronúncia por causa do lang.
   function en(text) {
     return '<span lang="en">' + esc(text) + "</span>";
@@ -91,7 +96,7 @@
   }
 
   window.UI = {
-    el: el, esc: esc, en: en, icon: icon, plural: plural, btn: btn, speakBtn: speakBtn,
+    el: el, esc: esc, title: title, en: en, icon: icon, plural: plural, btn: btn, speakBtn: speakBtn,
     meter: meter, fold: fold, stageTop: stageTop, mount: mount
   };
 })();
