@@ -1,0 +1,59 @@
+/* Cores, fonte e medidas do app. Para mudar a cara de tudo, mexa só aqui.
+   Azul de caneta = ação. Amarelo de marca-texto = lacuna. Verde e vermelho = só correção. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page: #f3f6fb;
+  --surface: #ffffff;
+  --sunken: #e6ebf5;
+  --ink: #16213e;
+  --ink-soft: #4a5878;
+  --line: #d5dcea;
+  --control-line: #7686a8;
+  --pen: #2340c7;
+  --pen-hover: #1a31a0;
+  --on-pen: #ffffff;
+  --pen-tint: #e8ecfd;
+  --marker: #ffe45c;
+  --on-marker: #16213e;
+  --right: #0b6b45;
+  --right-tint: #e3f5ec;
+  --wrong: #b3233a;
+  --wrong-tint: #fde8eb;
+
+  --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.625rem;
+
+  --radius: 10px;
+  --tap: 48px;
+  --column: 42rem;
+  --nav-height: 4rem;
+}
+
+html.dark {
+  color-scheme: dark;
+  --page: #10182b;
+  --surface: #1a2540;
+  --sunken: #28365a;
+  --ink: #eef2fb;
+  --ink-soft: #b7c2db;
+  --line: #33415f;
+  --control-line: #8493b8;
+  --pen: #a9baff;
+  --pen-hover: #c5d0ff;
+  --on-pen: #10182b;
+  --pen-tint: #2a3866;
+  --right: #7fe0b2;
+  --right-tint: #123a2e;
+  --wrong: #ffabb8;
+  --wrong-tint: #4a1c2a;
+}
