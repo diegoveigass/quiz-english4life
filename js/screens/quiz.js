@@ -95,7 +95,7 @@
       // Sem repetição: o mesmo "right" pode valer para várias linhas (exercícios de classificar).
       options = QuizEngine.shuffle(q.pairs.map(function (p) { return p.right; }).filter(function (r, i, all) { return all.indexOf(r) === i; }));
     } else if (isChoice(q)) {
-      options = QuizEngine.shuffle(q.options);
+      options = q.keepOrder ? q.options.slice() : QuizEngine.shuffle(q.options);
     }
   }
 

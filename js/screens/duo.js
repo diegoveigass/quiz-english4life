@@ -54,7 +54,7 @@
       return [
         { title: "Ouçam e leiam em voz alta", html: UI.speakBtn(s.lines.join(" "), "Ouvir o diálogo") + '<div style="margin-top:.75rem">' + lines(function (l) { return l; }) + "</div>" + note("Depois troquem os papéis e leiam de novo.") },
         { title: "Agora quase de cor", html: lines(firstWords) + note("Só o começo de cada fala. Não precisa sair igual, precisa fazer sentido.") },
-        { title: "Improviso", html: "<p>" + esc(s.twist) + "</p>" }
+        { title: "Improviso", html: "<p>" + esc(s.twist) + "</p>" + (s.extra ? note("Desafio extra: " + esc(s.extra)) : "") }
       ];
     },
     listening: function (s) {
@@ -85,7 +85,7 @@
   // day só vem no treino das férias: terminar marca o bloco daquele dia como feito.
   function play(type, set, day) {
     var words = day == null ? Vacation.TOTAL_DAYS - 1 : day;
-    var content = type === "taboo" ? { title: "Palavras dos cartões", words: Vacation.tabooWords(words) } : Vacation.DATA.duo[type][set];
+    var content = Vacation.duoContent(type, set, words);
     d = { type: type, title: content.title, steps: STEPS[type](content), index: 0, open: false, day: day, home: location.hash || "#/today" };
     Router.go("#/duo");
   }

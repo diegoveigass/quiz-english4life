@@ -53,9 +53,50 @@ if (ctx.Vacation) {
     var duo = V.duoOfDay(d);
     check(duo.type === "taboo" || ctx.QUIZ_FERIAS.duo[duo.type][duo.set], "dia " + d + " sem atividade em dupla");
   }
-  V.buildCardQuiz(V.CARDS).forEach(function (i) {
-    check(i.question.type !== "fill" || E.checkAnswer(i.question, i.question.accept[0]).correct, "carta com resposta inválida");
+  // Cada carta em cada formato: a resposta certa precisa ser aceita, e as opções não podem repetir.
+  function checkItem(q, where) {
+    if (q.type === "mc") {
+      check(q.options.indexOf(q.answer) !== -1 && new Set(q.options).size === q.options.length, "opções inválidas: " + where);
+      check(E.checkAnswer(q, q.answer).correct, "resposta recusada: " + where);
+    } else if (q.type === "fill") {
+      check(E.checkAnswer(q, q.accept[0]).correct, "resposta recusada: " + where);
+    } else if (q.type === "match") {
+      check(new Set(q.pairs.map(function (p) { return p.right; })).size === q.pairs.length, "pares repetidos: " + where);
+      check(E.checkAnswer(q, q.pairs.map(function (p) { return p.right; })).correct, "pares recusados: " + where);
+    }
+  }
+  V.CARDS.forEach(function (c) {
+    V.SINGLE_FORMATS.forEach(function (fmt) {
+      var q = V.cardQuestion(c, fmt).question;
+      checkItem(q, c.id + " " + fmt);
+      if (fmt === "scramble") check(q.prompt.split("\n")[1].replace(/ {3}\/ {3}/g, "  ").replace(/ (?! )/g, "") !== c.en.toLowerCase(), "letras não embaralhadas: " + c.id);
+    });
   });
+  for (var rep = 0; rep < 21; rep++) {
+    V.buildCardQuiz(V.CARDS.slice(rep * 10, rep * 10 + 10)).forEach(function (i) { checkItem(i.question, "rodada de cartões " + rep); });
+  }
+  // Textos do treino: trecho de prova presente no texto e lacuna possível em todos.
+  ctx.QUIZ_FERIAS.readings.concat(ctx.QUIZ_FERIAS.listenings).forEach(function (p) {
+    check((p.tf || []).length >= 3, "texto sem verdadeiro ou falso: " + p.id);
+    (p.tf || []).forEach(function (t) { check((t[0] === "T" || t[0] === "F") && p.text.indexOf(t[2]) !== -1, "trecho fora do texto: " + p.id + " " + t[2]); });
+    check(V.clozeCandidates(p.text).length >= 3, "texto sem lacuna possível: " + p.id);
+  });
+  for (var day = 0; day < V.TOTAL_DAYS; day++) {
+    V.passageOfDay(day, ctx.QUIZ_AULAS).passage.questions.forEach(function (q) { checkItem(q, "texto do dia " + day); });
+    V.DUO_ORDER.forEach(function (type) {
+      var c = V.duoContent(type, Math.floor(day / 6), day);
+      check(type !== "dictation" || (c.a.length === 3 && c.b.length === 3 && c.a.every(Boolean) && c.b.every(Boolean) && new Set(c.a.concat(c.b)).size === 6), "ditado incompleto no dia " + day);
+      check(type !== "interview" || (c.a.length === 4 && c.b.length === 4), "entrevista incompleta no dia " + day);
+      check(type !== "dialogue" || !!c.extra, "diálogo sem desafio no dia " + day);
+    });
+  }
+  var seenStore = { cards: {} };
+  V.CARDS.slice(0, 8).forEach(function (c) { seenStore.cards[c.id] = { level: 1, due: "2027-01-01" }; });
+  var warm = V.buildWarmup(20, ctx.QUIZ_AULAS, none, 6, seenStore);
+  check(warm.length === 6 && warm.filter(function (i) { return i.aulaId === V.ID; }).length === 2, "aquecimento sem as 2 de vocabulário");
+  var early = V.buildWarmup(5, ctx.QUIZ_AULAS, none, 6, { cards: {} });
+  check(early.filter(function (i) { return i.aulaId === V.ID; }).length === 2, "aquecimento sem vocabulário dos dias anteriores");
+  check(V.buildWarmup(0, ctx.QUIZ_AULAS, none, 6, { cards: {} }).length === 6, "primeiro aquecimento incompleto");
 }
 
 [["lesson_01_2026-08-17", 1], ["aula_15_01_02_27", 15], ["lessons", null], ["lesson_x", null]].forEach(function (t) {

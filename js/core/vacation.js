@@ -64,18 +64,62 @@
     return DATA.themes.filter(function (t) { return day >= t.from && day <= t.to; })[0];
   }
 
-  function expandPassage(p, listening) {
+  // Palavras que não valem como lacuna: curtas demais, sem conteúdo ou fáceis de confundir.
+  var CLOZE_SKIP = /^(about|after|again|always|because|before|could|every|first|their|there|these|those|which|while|would|where|other|little|about|still|never|really|didn't|wasn't|weren't|isn't|aren't|don't)$/i;
+
+  // Lacunas possíveis num texto: frases sem aspas, de 6 a 22 palavras; palavra com 5+ letras, em
+  // minúscula (nome próprio fica de fora) e que não seja a primeira da frase.
+  function clozeCandidates(text) {
+    var out = [];
+    (text.match(/[^.!?]+[.!?]/g) || []).forEach(function (raw) {
+      var sentence = raw.trim();
+      if (/["“”]/.test(sentence)) return;
+      var words = sentence.split(/\s+/);
+      if (words.length < 6 || words.length > 22) return;
+      words.forEach(function (w, i) {
+        var word = w.replace(/[^A-Za-z']/g, "");
+        if (i === 0 || word.length < 5 || !/^[a-z']+$/.test(word) || CLOZE_SKIP.test(word)) return;
+        out.push({ sentence: sentence, word: word });
+      });
+    });
+    return out;
+  }
+
+  // Monta as perguntas de um texto do treino. Cada vez sai uma mistura diferente: duas de
+  // múltipla escolha, duas de verdadeiro ou falso e uma lacuna com palavra do texto.
+  function passageQuestions(p, listening) {
     var topic = listening ? "vacation-listening" : "vacation-reading";
-    var out = {
-      id: p.id,
-      title: p.title,
-      questions: p.q.map(function (q, i) {
-        return {
-          id: ID + "-" + p.id + "-" + i, type: "mc", topic: topic, prompt: q[0],
-          options: q.slice(1, 4), answer: q[1], explanation: "No texto: \"" + q[4] + "\""
-        };
-      })
-    };
+    var mc = p.q.map(function (q, i) {
+      return {
+        id: ID + "-" + p.id + "-" + i, type: "mc", topic: topic, prompt: q[0],
+        options: q.slice(1, 4), answer: q[1], explanation: "No texto: \"" + q[4] + "\""
+      };
+    });
+    var tf = (p.tf || []).map(function (t, i) {
+      var yes = t[0] === "T";
+      return {
+        id: ID + "-" + p.id + "-tf" + i, type: "mc", topic: topic, prompt: "Verdadeiro ou falso?\n" + t[1],
+        options: ["Verdadeiro", "Falso"], answer: yes ? "Verdadeiro" : "Falso", keepOrder: true,
+        explanation: (yes ? "Verdadeiro" : "Falso") + ". No texto: \"" + t[2] + "\""
+      };
+    });
+    var gap = QuizEngine.shuffle(clozeCandidates(p.text))[0];
+    var picked = QuizEngine.shuffle(mc).slice(0, 2).concat(QuizEngine.shuffle(tf).slice(0, 2));
+    picked = QuizEngine.shuffle(picked);
+    if (gap) {
+      picked.push({
+        id: ID + "-" + p.id + "-gap", type: "fill", topic: topic,
+        prompt: (listening ? "Ouça de novo e complete com a palavra do áudio:\n" : "Complete com a palavra do texto:\n") +
+          gap.sentence.replace(new RegExp("\\b" + escapeRegExp(gap.word) + "\\b"), "___") +
+          "\nDica: começa com \"" + gap.word.charAt(0) + "\" e tem " + gap.word.length + " letras",
+        accept: [gap.word], explanation: "No texto: \"" + gap.sentence + "\""
+      });
+    }
+    return picked;
+  }
+
+  function expandPassage(p, listening) {
+    var out = { id: p.id, title: p.title, questions: passageQuestions(p, listening) };
     out[listening ? "audio" : "text"] = p.text;
     return out;
   }
@@ -141,12 +185,22 @@
     return QuizEngine.shuffle(chosen.map(function (e) { return e.item; }));
   }
 
-  // Aquecimento do dia: até quatro perguntas do tema da semana e o resto de qualquer aula.
-  function buildWarmup(day, aulas, getStats, size) {
+  // Aquecimento do dia: até quatro perguntas do tema da semana, duas de vocabulário e o resto de
+  // qualquer aula. O vocabulário vem das palavras já treinadas nos cartões (nível mais baixo primeiro)
+  // ou, se ainda forem poucas, das palavras dos dias anteriores. store é opcional; sem ele, lê o que
+  // está salvo neste navegador.
+  function buildWarmup(day, aulas, getStats, size, store) {
     var theme = themeOfDay(day);
-    return drawQuestions(aulas, getStats, size, 4, function (aula, q) {
+    var seen = (store || load()).cards;
+    var ids = QuizEngine.shuffle(Object.keys(seen).filter(cardById))
+      .sort(function (a, b) { return seen[a].level - seen[b].level; });
+    if (ids.length < 4) ids = QuizEngine.shuffle(CARDS.slice(0, day * NEW_PER_DAY).map(function (c) { return c.id; }));
+    var vocab = ids.slice(0, ids.length >= 4 ? 2 : 0)
+      .map(function (id) { return cardQuestion(cardById(id), QuizEngine.shuffle(SINGLE_FORMATS)[0]); });
+    var lessons = drawQuestions(aulas, getStats, size - vocab.length, 4, function (aula, q) {
       return !!((theme.aulas && theme.aulas.indexOf(aula.id) !== -1) || (theme.topics && theme.topics.indexOf(q.topic) !== -1));
     });
+    return QuizEngine.shuffle(lessons.concat(vocab));
   }
 
   // Revisão fora das férias: qualquer aula, puxando o que mais erra.
@@ -161,30 +215,100 @@
     return card.ex.replace(new RegExp(escapeRegExp(card.en), "i"), "___");
   }
 
-  // Transforma cartas em perguntas: significado (múltipla escolha), completar a frase, ouvir e escrever.
+  // Embaralha as letras de cada palavra (espaços e hífens ficam no lugar), sem devolver o original.
+  function scramble(text) {
+    for (var tries = 0; tries < 20; tries++) {
+      var out = text.split(/(\s+|-)/).map(function (part) {
+        return /^[A-Za-z']{2,}$/.test(part) ? QuizEngine.shuffle(part.toLowerCase().split("")).join("") : part.toLowerCase();
+      }).join("");
+      if (out !== text.toLowerCase()) return out.split("").join(" ").replace(/\s{3}/g, "   /   ");
+    }
+    return text.toLowerCase().split("").reverse().join(" ");
+  }
+
+  function deckOf(card) {
+    return DATA.decks.filter(function (d) { return d.id === card.deck; })[0];
+  }
+  function distractors(card, n) {
+    return QuizEngine.shuffle(deckOf(card).items.filter(function (o) { return o.id !== card.id; })).slice(0, n);
+  }
+
+  // Formatos de uma carta só. "pair" (ligar pares) junta várias cartas e é montado à parte.
+  var SINGLE_FORMATS = ["meaning", "reverse", "hear-pick", "cloze", "hear-write", "scramble", "true-false", "dictation"];
+
+  function cardQuestion(c, format) {
+    var why = c.en + " = " + c.pt + ". \"" + c.ex + "\"";
+    var q = { id: ID + "-card-" + c.id + "-" + format, topic: "vacation-vocab", explanation: why };
+    if (format === "meaning") {
+      q.type = "mc";
+      q.prompt = "O que significa \"" + c.en + "\"?";
+      q.options = [c.pt].concat(distractors(c, 3).map(function (o) { return o.pt; }));
+      q.answer = c.pt;
+    } else if (format === "reverse" || format === "hear-pick") {
+      q.type = "mc";
+      q.prompt = format === "reverse" ? "Como se diz \"" + c.pt + "\" em inglês?" : "Ouça e escolha a palavra que você ouviu.";
+      if (format === "hear-pick") q.listen = c.en;
+      q.options = [c.en].concat(distractors(c, 3).map(function (o) { return o.en; }));
+      q.answer = c.en;
+    } else if (format === "cloze") {
+      q.type = "fill";
+      q.prompt = "Complete: " + clozeOf(c) + "\nDica: " + c.pt + " (começa com \"" + c.en.charAt(0) + "\")";
+      q.accept = [c.en];
+    } else if (format === "hear-write") {
+      q.type = "fill";
+      q.prompt = "Ouça e escreva em inglês.\nDica: " + c.pt;
+      q.listen = c.en;
+      q.accept = [c.en];
+    } else if (format === "scramble") {
+      q.type = "fill";
+      var words = c.en.split(/\s+/).length;
+      q.prompt = "Desembaralhe as letras e escreva " + (words > 1 ? "as " + words + " palavras (a barra separa uma da outra)." : "a palavra.") + "\n" + scramble(c.en) + "\nDica: " + c.pt;
+      q.accept = [c.en];
+    } else if (format === "true-false") {
+      var right = Math.random() < 0.5;
+      var shown = right ? c.pt : distractors(c, 1)[0].pt;
+      q.type = "mc";
+      q.prompt = "Verdadeiro ou falso?\n\"" + c.en + "\" significa \"" + shown + "\".";
+      q.options = ["Verdadeiro", "Falso"];
+      q.keepOrder = true;
+      q.answer = right ? "Verdadeiro" : "Falso";
+    } else {
+      // Ditado da frase de exemplo. Vírgula, ponto e maiúscula não contam.
+      q.type = "fill";
+      q.prompt = "Ouça a frase e escreva tudo em inglês.\nDica: tem a palavra \"" + c.en + "\" (" + c.pt + ")";
+      q.listen = c.ex;
+      q.accept = [c.ex, c.ex.replace(/[,.!?]/g, "")];
+    }
+    return { question: q, aulaId: ID };
+  }
+
+  function pairQuestion(cards) {
+    return {
+      question: {
+        id: ID + "-pairs-" + cards.map(function (c) { return c.id; }).join("-"), type: "match", topic: "vacation-vocab",
+        prompt: "Ligue cada palavra ao significado.",
+        pairs: cards.map(function (c) { return { left: c.en, right: c.pt }; }),
+        explanation: cards.map(function (c) { return c.en + " = " + c.pt; }).join("; ")
+      },
+      aulaId: ID
+    };
+  }
+
+  // Transforma cartas em perguntas, uma por carta, em formatos sorteados sem repetir até esgotar a
+  // lista. Com 4 cartas ou mais, entra também um "ligue os pares" com quatro delas.
   function buildCardQuiz(cards) {
-    return QuizEngine.shuffle(cards).map(function (c, i) {
-      var why = c.en + " = " + c.pt + ". \"" + c.ex + "\"";
-      var q = { id: ID + "-card-" + c.id, topic: "vacation-vocab", explanation: why };
-      if (i % 3 === 0) {
-        var deck = DATA.decks.filter(function (d) { return d.id === c.deck; })[0];
-        var others = QuizEngine.shuffle(deck.items.filter(function (o) { return o.id !== c.id; })).slice(0, 3);
-        q.type = "mc";
-        q.prompt = "O que significa \"" + c.en + "\"?";
-        q.options = [c.pt].concat(others.map(function (o) { return o.pt; }));
-        q.answer = c.pt;
-      } else if (i % 3 === 1) {
-        q.type = "fill";
-        q.prompt = "Complete: " + clozeOf(c) + "\nDica: " + c.pt + " (começa com \"" + c.en.charAt(0) + "\")";
-        q.accept = [c.en];
-      } else {
-        q.type = "fill";
-        q.prompt = "Ouça e escreva em inglês.\nDica: " + c.pt;
-        q.listen = c.en;
-        q.accept = [c.en];
-      }
-      return { question: q, aulaId: ID };
+    var formats = [];
+    var queue = QuizEngine.shuffle(cards).map(function (c) {
+      if (!formats.length) formats = QuizEngine.shuffle(SINGLE_FORMATS);
+      return cardQuestion(c, formats.pop());
     });
+    if (cards.length >= 4) {
+      var group = QuizEngine.shuffle(cards).filter(function (c, i, all) {
+        return all.findIndex(function (o) { return o.pt === c.pt; }) === i;
+      }).slice(0, 4);
+      if (group.length === 4) queue.splice(Math.floor(Math.random() * (queue.length + 1)), 0, pairQuestion(group));
+    }
+    return queue;
   }
 
   function dueCards(store, today, exclude) {
@@ -197,6 +321,33 @@
     var prev = store.cards[id];
     var level = !ok ? 0 : prev ? Math.min(prev.level + 1, INTERVALS.length - 1) : 1;
     store.cards[id] = { level: level, due: addDays(today, INTERVALS[level]) };
+  }
+
+  // Conteúdo da atividade em dupla, com sorteio: no ditado, cada um lê duas frases do conjunto e uma
+  // frase de exemplo dos cartões já vistos; na entrevista, entra uma pergunta extra para cada um; no
+  // diálogo, um desafio extra.
+  function knownCards(day) {
+    return CARDS.slice(0, (Math.max(0, day) + 1) * NEW_PER_DAY);
+  }
+  function duoContent(type, set, day) {
+    if (type === "taboo") return { title: "Palavras dos cartões", words: tabooWords(day) };
+    var base = DATA.duo[type][set];
+    var out = {};
+    Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+    if (type === "dictation") {
+      var used = base.a.concat(base.b);
+      var extra = QuizEngine.shuffle(knownCards(day)).map(function (c) { return c.ex; })
+        .filter(function (ex) { return used.indexOf(ex) === -1; });
+      out.a = QuizEngine.shuffle(base.a).slice(0, 2).concat(extra[0]);
+      out.b = QuizEngine.shuffle(base.b).slice(0, 2).concat(extra[1]);
+    } else if (type === "interview") {
+      var bonus = QuizEngine.shuffle(DATA.duoExtras.questions);
+      out.a = base.a.concat(bonus[0]);
+      out.b = base.b.concat(bonus[1]);
+    } else if (type === "dialogue") {
+      out.extra = QuizEngine.shuffle(DATA.duoExtras.twists)[0];
+    }
+    return out;
   }
 
   function tabooWords(day) {
@@ -243,7 +394,8 @@
     todayIso: todayIso, todayIndex: todayIndex, isActivePeriod: isActivePeriod, formatDate: formatDate,
     dateOfDay: function (day) { return addDays(DATA.start, day); },
     cardById: cardById, newCards: newCards, deckOfDay: deckOfDay, themeOfDay: themeOfDay,
-    passageOfDay: passageOfDay, duoOfDay: duoOfDay, tabooWords: tabooWords,
+    passageOfDay: passageOfDay, duoOfDay: duoOfDay, tabooWords: tabooWords, duoContent: duoContent,
+    clozeCandidates: clozeCandidates, SINGLE_FORMATS: SINGLE_FORMATS, cardQuestion: cardQuestion,
     buildWarmup: buildWarmup, buildReview: buildReview, buildCardQuiz: buildCardQuiz,
     dueCards: dueCards, gradeCard: gradeCard, load: load, save: save, markDone: markDone
   };

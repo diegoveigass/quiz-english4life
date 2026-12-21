@@ -270,6 +270,7 @@
 
     readings: [
       { id: "r1", title: "The last day of work",
+        tf: [["T", "Paul finished work at five o'clock.", "Paul finished work on Friday at five o'clock"], ["F", "Paul remembered his phone charger.", "Paul forgot his phone charger"], ["T", "They drove for three hours.", "They drove for three hours"]],
         text: "Paul finished work on Friday at five o'clock. He turned off his computer, said goodbye to his team and left the office. He was very happy because his vacation started that day. On the way home, he stopped at a supermarket and bought cheese, bread and a bottle of wine. When he arrived, his wife was on the couch with two suitcases next to her. \"Surprise!\" she said. \"We leave tonight.\" They drove for three hours and arrived at a small house near a lake. Paul forgot his phone charger, but he didn't care.",
         q: [
           ["Why was Paul happy?", "His vacation started that day.", "He got a new job.", "He bought a new computer.", "his vacation started that day"],
@@ -277,6 +278,7 @@
           ["Where did they go?", "To a house near a lake", "To a hotel at the beach", "To the supermarket", "a small house near a lake"]
         ] },
       { id: "r2", title: "A Christmas without lights",
+        tf: [["F", "Only five people came for lunch.", "twelve people came to Laura's house for lunch"], ["T", "Laura's uncle cut the turkey.", "her uncle cut the turkey into small pieces"], ["F", "The lights came back at noon.", "The lights came back at seven"]],
         text: "Last Christmas, twelve people came to Laura's house for lunch. The turkey was in the oven and the table was ready. Suddenly, the lights went out. There was no music, no fan and no oven! Everybody looked at Laura. She laughed and said, \"OK, let's have a barbecue!\" Her brothers made a fire in the backyard, and her uncle cut the turkey into small pieces. They ate under a big tree and sang songs until the evening. The lights came back at seven, but nobody wanted to go inside. Now the family has a barbecue every Christmas.",
         q: [
           ["What happened before lunch?", "The lights went out.", "The turkey burned.", "The guests left.", "the lights went out"],
@@ -284,6 +286,7 @@
           ["What does the family do every Christmas now?", "They have a barbecue.", "They travel.", "They order pizza.", "Now the family has a barbecue every Christmas"]
         ] },
       { id: "r3", title: "The wrong beach",
+        tf: [["T", "They followed the map for two hours.", "they followed the map for two hours"], ["F", "The farmer was angry with them.", "An old farmer smiled at them"], ["T", "The farmer gave them cold juice.", "He gave them cold juice"]],
         text: "Mark and Julia wanted to visit a famous beach called Long Beach. Mark typed the name into his phone and they followed the map for two hours. The road got smaller and smaller, and in the end they arrived at a farm. There were cows everywhere, but there was no sea. An old farmer smiled at them. \"You want Long Beach,\" he said. \"This is Long Beach Farm. It happens every week!\" He gave them cold juice and showed them a river behind the house. They swam there all afternoon. It was the best day of their trip.",
         q: [
           ["Where did they arrive?", "At a farm", "At a famous beach", "At a hotel", "in the end they arrived at a farm"],
@@ -291,6 +294,7 @@
           ["What did they do in the afternoon?", "They swam in a river.", "They drove home.", "They worked on the farm.", "They swam there all afternoon"]
         ] },
       { id: "r4", title: "Twelve grapes",
+        tf: [["F", "In Brazil, people eat twelve grapes at midnight.", "In Brazil, many people wear white and jump seven waves at the beach"], ["T", "People say the grapes bring good luck.", "People say the grapes bring good luck"], ["F", "You have a lot of time for each grape.", "you only have a few seconds for each grape"]],
         text: "In Spain, people have an interesting tradition on New Year's Eve. When the clock strikes midnight, they eat twelve grapes, one for each month of the new year. It sounds easy, but you only have a few seconds for each grape! People say the grapes bring good luck. In Brazil, many people wear white and jump seven waves at the beach. In Denmark, some people stand on a chair and jump into the new year. The traditions are different, but the idea is the same: everybody wants to start the year with good luck.",
         q: [
           ["How many grapes do people eat in Spain?", "Twelve", "Seven", "One", "they eat twelve grapes"],
@@ -298,6 +302,7 @@
           ["What do all the traditions have in common?", "People want good luck.", "People eat fruit.", "People go to the beach.", "everybody wants to start the year with good luck"]
         ] },
       { id: "r5", title: "Thirty days of walking",
+        tf: [["T", "The first week was difficult for Nina.", "The first week was difficult"], ["F", "Mrs. Green walked slowly.", "Mrs. Green walked fast!"], ["T", "They talked about books, food and family.", "talk about books, food and family"]],
         text: "On January 1st, Nina made a resolution: a thirty-minute walk every day. The first week was difficult. Her legs hurt and she wanted to stay in bed. In the second week, she met a neighbor in the park, Mrs. Green, who was seventy-two years old. Mrs. Green walked fast! They started to walk together and talk about books, food and family. At the end of the month, Nina wasn't tired in the morning anymore. \"The secret isn't strong legs,\" she says. \"The secret is a friend who waits for you.\"",
         q: [
           ["What was Nina's resolution?", "To walk every day", "To read more books", "To wake up late", "a thirty-minute walk every day"],
@@ -305,6 +310,7 @@
           ["What is the secret, in Nina's opinion?", "A friend who waits for you", "Strong legs", "Good shoes", "The secret is a friend who waits for you"]
         ] },
       { id: "r6", title: "A busy Saturday",
+        tf: [["F", "Tom got up at nine on Saturday.", "Tom got up at seven in the morning"], ["T", "Tom went to a football game with his son.", "he went to a football game with his son"], ["F", "Tom watched the whole film.", "he fell asleep on the couch at nine o'clock"]],
         text: "On Saturday, Tom got up at seven in the morning. At eight, he was at the market on Green Street. He met his sister at a café and they had breakfast together. In the afternoon, he went to a football game with his son. The game finished at five, and they went home by bus. At night, Tom wanted to watch a film on TV, but he fell asleep on the couch at nine o'clock. On Sunday, he stayed at home all day.",
         q: [
           ["Where did Tom have breakfast?", "At a café", "At home", "At the market", "He met his sister at a café"],
@@ -312,6 +318,7 @@
           ["What did he do on Sunday?", "He stayed at home.", "He went to a game.", "He visited his sister.", "On Sunday, he stayed at home all day"]
         ] },
       { id: "r7", title: "Lost in the station",
+        tf: [["T", "Emma's train left on time.", "the train left on time"], ["F", "Emma sat next to the door.", "sat next to the window"], ["T", "Emma's real train was on platform five.", "Your train was on platform five"]],
         text: "Emma arrived at the train station at ten to nine. Her train was at nine o'clock. She looked at the screen: platform six. She ran down the stairs, got on the train and sat next to the window. She put her bag under the seat and opened her book. At nine, the train left on time. Then a man said, \"Excuse me, you are in my seat.\" Emma showed him her ticket. \"Your seat number is right,\" the man said, \"but this train goes to the north. Your train was on platform five.\"",
         q: [
           ["What time was Emma's train?", "At nine o'clock", "At ten o'clock", "At six o'clock", "Her train was at nine o'clock"],
@@ -319,6 +326,7 @@
           ["What was the problem?", "She was on the wrong train.", "She lost her ticket.", "The train was late.", "Your train was on platform five"]
         ] },
       { id: "r8", title: "The smallest hotel",
+        tf: [["T", "The hotel is in the mountains.", "a village in the mountains"], ["F", "There are phones in the room.", "there aren't any phones"], ["T", "Mr. Costa was a student in that room.", "The owner, Mr. Costa, was one of them"]],
         text: "There is a very small hotel in a village in the mountains. There is only one room! In the room, there is a double bed, a chair and a big window. There isn't a TV, and there aren't any phones. But there are thousands of stars at night. Fifty years ago, the building was a school and there were twenty students in that room. The owner, Mr. Costa, was one of them. \"There was a clock on this wall,\" he says, \"and I looked at it all day. Now my guests never want to know the time.\"",
         q: [
           ["How many rooms are there in the hotel?", "One", "Twenty", "Fifty", "There is only one room!"],
@@ -326,6 +334,7 @@
           ["What was the building in the past?", "A school", "A church", "A house", "the building was a school"]
         ] },
       { id: "r9", title: "Our street in 1990",
+        tf: [["F", "There was a supermarket on the street in 1990.", "There wasn't a supermarket"], ["T", "There were two bakeries on the street.", "there were two bakeries"], ["F", "Today there isn't much traffic.", "there is a lot of traffic"]],
         text: "My grandmother likes to talk about our street in 1990. There weren't many cars, so the children played outside every day. There was a small cinema on the corner and there were two bakeries. There wasn't a supermarket. People bought vegetables from a man with a horse! Today, there is a big parking lot where the cinema was. There are three supermarkets and there is a lot of traffic. \"Was it better in the past?\" I asked her. She thought for a moment. \"There were better cakes,\" she said, \"but there wasn't any internet.\"",
         q: [
           ["Why did the children play outside?", "There weren't many cars.", "There wasn't a school.", "There were two bakeries.", "There weren't many cars, so the children played outside"],
@@ -333,6 +342,7 @@
           ["What was better in the past, for the grandmother?", "The cakes", "The internet", "The traffic", "There were better cakes"]
         ] },
       { id: "r10", title: "The house with a problem",
+        tf: [["T", "The house had two bathrooms.", "there were two bathrooms"], ["F", "The agent looked calm.", "but he looked nervous"], ["T", "A train passes every fifteen minutes.", "There is one every fifteen minutes"]],
         text: "Ben and Lucy visited a house last week. The kitchen was big and there were two bathrooms. There was a beautiful garden with apple trees. The price was very low, so Ben was happy. \"Is there a problem with the house?\" Lucy asked. \"No, there isn't,\" said the agent, but he looked nervous. Then there was a terrible noise and the windows shook. \"What was that?\" shouted Ben. \"That was the train,\" said the agent. \"There is one every fifteen minutes. But there aren't any trains on Christmas Day!\"",
         q: [
           ["What was there in the garden?", "Apple trees", "A train", "Two bathrooms", "a beautiful garden with apple trees"],
@@ -340,6 +350,7 @@
           ["When aren't there any trains?", "On Christmas Day", "At night", "On Sundays", "there aren't any trains on Christmas Day"]
         ] },
       { id: "r11", title: "Whose phone is it?",
+        tf: [["F", "Leo and Max have different phones.", "have the same phone"], ["T", "Leo showed the message to Anna.", "he showed it to his friend Anna"], ["F", "Max gave the milk to his mother.", "Max gave the milk to his brother"]],
         text: "Two brothers, Leo and Max, have the same phone. One morning, Leo took Max's phone to school and left his at home. At ten o'clock, Max's girlfriend sent a message: \"I love you! See you tonight?\" Leo read it and was confused, so he showed it to his friend Anna. \"Is this message for you?\" she asked him. \"I don't know her!\" he said. At home, Max opened Leo's phone and found a message from their mother: \"Please buy some milk.\" That evening, Max gave the milk to his brother. \"This is yours,\" he said. \"And that girlfriend is mine!\"",
         q: [
           ["Whose phone did Leo take?", "Max's", "Anna's", "His mother's", "Leo took Max's phone to school"],
@@ -347,6 +358,7 @@
           ["What did Max say was his?", "The girlfriend", "The milk", "The school bag", "that girlfriend is mine!"]
         ] },
       { id: "r12", title: "A letter to her son",
+        tf: [["T", "Mrs. Silva's son lives in Canada.", "Mrs. Silva's son lives in Canada"], ["F", "Her son prefers emails.", "he loves her letters"], ["T", "Last month, he didn't get a letter.", "Last month, he didn't get a letter"]],
         text: "Mrs. Silva's son lives in Canada. She misses him a lot, so every month she writes him a letter. She tells him about her garden, her neighbors and their cats. He could read an email in one minute, but he loves her letters. He keeps them in a blue box next to his bed. Last month, he didn't get a letter, so he was worried and called her. \"Didn't you write to me?\" he asked. \"No,\" she said. \"I'm bringing it to you myself. Open your door!\"",
         q: [
           ["How often does she write to him?", "Every month", "Every day", "Every year", "every month she writes him a letter"],
@@ -354,6 +366,7 @@
           ["Where was his mother at the end?", "At his door", "In her garden", "At the post office", "I'm bringing it to you myself. Open your door!"]
         ] },
       { id: "r13", title: "The man who learned with songs",
+        tf: [["T", "Carlos is a taxi driver.", "Carlos is a taxi driver"], ["F", "A passenger gave Carlos a book.", "a passenger left a CD in his car"], ["F", "Carlos learned all the songs in one month.", "After six months, he could sing all the songs"]],
         text: "Carlos is a taxi driver in a tourist city. Five years ago, he didn't speak any English, and he was sad because he couldn't talk to his passengers. One day, a passenger left a CD in his car. It was an old album of love songs. Carlos listened to it every day and wrote down the words he didn't know. After six months, he could sing all the songs. Now he talks to tourists from many countries. Sometimes they laugh, because he says things like \"I will always love you\" when they pay him.",
         q: [
           ["Why was Carlos sad?", "He couldn't talk to his passengers.", "He lost his CD.", "He didn't like his city.", "he couldn't talk to his passengers"],
@@ -361,6 +374,7 @@
           ["Why do tourists laugh?", "He uses words from love songs.", "He sings very badly.", "He drives slowly.", "he says things like \"I will always love you\""]
         ] },
       { id: "r14", title: "Back from vacation",
+        tf: [["T", "The sea was calm in the morning.", "the sea was calm"], ["F", "Her husband's favorite moment was the dinner.", "His was the boat trip"], ["T", "There was a lot of traffic on the way home.", "On the way home, there was a lot of traffic"]],
         text: "Yesterday was the last day of our vacation. We woke up early and had breakfast on the balcony for the last time. There were birds in the trees and the sea was calm. My husband took one more photo, and I put a shell in my bag. On the way home, there was a lot of traffic, but we didn't mind. We talked about our favorite moments. His was the boat trip, and mine was the dinner under the stars. When we got home, there was no food in the fridge, so we ordered a pizza. Next week, we start again, but with new energy.",
         q: [
           ["Where did they have breakfast?", "On the balcony", "On a boat", "In the kitchen", "had breakfast on the balcony"],
@@ -371,6 +385,7 @@
 
     listenings: [
       { id: "l1", title: "A voice message from Kate",
+        tf: [["F", "The table is for seven o'clock.", "The restaurant is full at seven"], ["T", "The restaurant is on Park Street.", "It's on Park Street"], ["F", "Kate says to bring the car.", "Don't bring the car"]],
         text: "Hi, it's Kate! I'm calling about dinner tomorrow. The restaurant is full at seven, so I booked a table for half past eight. It's on Park Street, next to the cinema. Don't bring the car, because there isn't a parking lot. See you there!",
         q: [
           ["What time is the dinner?", "At 8:30", "At 7:00", "At 8:00", "a table for half past eight"],
@@ -378,6 +393,7 @@
           ["Why shouldn't they bring the car?", "There isn't a parking lot.", "The street is closed.", "It's very near.", "there isn't a parking lot"]
         ] },
       { id: "l2", title: "Christmas Eve plans",
+        tf: [["T", "Dinner is at grandma's house.", "Dinner is at nine o'clock at grandma's house"], ["F", "Dad is making the turkey.", "dad is buying the drinks"], ["T", "The speaker needs two people to help.", "I need two people to help me"]],
         text: "Good morning, everybody! Here is the plan for tonight. Dinner is at nine o'clock at grandma's house. My sister is making the turkey, and dad is buying the drinks. I need two people to help me with the decoration at four. And please, don't open any presents before midnight!",
         q: [
           ["Who is making the turkey?", "The sister", "The father", "The grandmother", "My sister is making the turkey"],
@@ -385,6 +401,7 @@
           ["When can they open the presents?", "At midnight", "At nine", "In the morning", "don't open any presents before midnight"]
         ] },
       { id: "l3", title: "Beach announcement",
+        tf: [["F", "Children can swim alone.", "Children must stay with an adult"], ["T", "It's dangerous to swim near the rocks.", "Do not swim near the rocks"], ["F", "People need to pay for the water.", "Free water is available"]],
         text: "Attention, please. The sea is dangerous today because of the strong wind. Do not swim near the rocks. Children must stay with an adult. Free water is available next to the red tower. We close at six o'clock this evening. Thank you, and have a nice day.",
         q: [
           ["Why is the sea dangerous?", "Because of the wind", "Because of the rain", "Because of the fish", "because of the strong wind"],
@@ -392,6 +409,7 @@
           ["What time does it close?", "At six", "At seven", "At five", "We close at six o'clock"]
         ] },
       { id: "l4", title: "The weather for the weekend",
+        tf: [["T", "Tomorrow will be hot.", "Tomorrow will be sunny and hot"], ["F", "There will be a storm on Sunday.", "On Saturday, there will be some clouds in the morning and a storm at night"], ["F", "Sunday will be hotter than tomorrow.", "On Sunday, it will be cooler"]],
         text: "And now, the weather. Tomorrow will be sunny and hot, with thirty-four degrees in the afternoon. On Saturday, there will be some clouds in the morning and a storm at night, so stay at home after dinner. On Sunday, it will be cooler, with twenty-two degrees. Take a jacket!",
         q: [
           ["What will the weather be like tomorrow?", "Sunny and hot", "Cloudy", "Cold", "Tomorrow will be sunny and hot"],
@@ -399,6 +417,7 @@
           ["What temperature will it be on Sunday?", "22 degrees", "34 degrees", "32 degrees", "with twenty-two degrees"]
         ] },
       { id: "l5", title: "Checking in at the hotel",
+        tf: [["T", "The room is on the third floor.", "on the third floor"], ["F", "Breakfast costs extra.", "and it's included"], ["T", "The pool closes at nine at night.", "The pool is open until nine at night"]],
         text: "Welcome to the Sea Hotel. Your room is number three one five, on the third floor. The elevator is behind you. Breakfast is from seven to ten, and it's included. The pool is open until nine at night. The Wi-Fi password is on your key card. Enjoy your stay!",
         q: [
           ["What is the room number?", "315", "350", "513", "number three one five"],
@@ -406,6 +425,7 @@
           ["Where is the Wi-Fi password?", "On the key card", "In the elevator", "In the room", "The Wi-Fi password is on your key card"]
         ] },
       { id: "l6", title: "What did you do on Sunday?",
+        tf: [["F", "The speaker got up early on Sunday.", "I got up late"], ["T", "They went to church at eleven.", "At eleven, I went to church with my parents"], ["T", "The speaker met a friend at the park.", "I met a friend at the park"]],
         text: "On Sunday, I got up late and had breakfast at home. At eleven, I went to church with my parents. We had lunch at a restaurant on Lake Street. After that, my parents went home, and I met a friend at the park. We walked until six in the evening. At night, I was very tired.",
         q: [
           ["Where did they have lunch?", "At a restaurant", "At home", "At the park", "We had lunch at a restaurant"],
@@ -413,6 +433,7 @@
           ["When did the walk finish?", "At six", "At eleven", "At seven", "We walked until six in the evening"]
         ] },
       { id: "l7", title: "How to get to the museum",
+        tf: [["T", "You need to walk two blocks.", "Walk two blocks"], ["F", "The museum is next to a bank.", "next to a bakery"], ["F", "The museum opens at nine.", "It opens at ten"]],
         text: "The museum? It's easy. Go straight ahead and turn left at the traffic light. Walk two blocks. You will see a church on the corner. The museum is across from the church, next to a bakery. It opens at ten, but it isn't open on Mondays.",
         q: [
           ["Where do you turn left?", "At the traffic light", "At the church", "At the bakery", "turn left at the traffic light"],
@@ -420,6 +441,7 @@
           ["When is the museum closed?", "On Mondays", "On Sundays", "At ten", "it isn't open on Mondays"]
         ] },
       { id: "l8", title: "A change of plans",
+        tf: [["T", "The speaker can't leave work before seven.", "I can't leave before seven"], ["F", "The kids finish school at four.", "They finish at half past five"], ["T", "The speaker will take a taxi home.", "I'll take a taxi"]],
         text: "Hi, it's me. I'm still at work, and I can't leave before seven. Can you pick up the kids at school? They finish at half past five. There's some soup in the fridge, and there's bread on the table. Don't wait for me for dinner. I'll take a taxi and go home at eight. Thanks!",
         q: [
           ["Where is the speaker?", "At work", "At home", "At school", "I'm still at work"],
@@ -427,6 +449,7 @@
           ["Where is the soup?", "In the fridge", "On the table", "On the stove", "There's some soup in the fridge"]
         ] },
       { id: "l9", title: "My new apartment",
+        tf: [["F", "The apartment is very big.", "My new apartment is small"], ["T", "There's a couch next to the window.", "There's a couch next to it"], ["F", "There are curtains in the apartment.", "There aren't any curtains yet"]],
         text: "My new apartment is small, but I love it. There are two bedrooms and there is one bathroom. There isn't a balcony, but there's a big window in the living room. There's a couch next to it, and there are some plants on the floor. There aren't any curtains yet, so I wake up very early!",
         q: [
           ["How many bedrooms are there?", "Two", "One", "Three", "There are two bedrooms"],
@@ -434,6 +457,7 @@
           ["Why does the speaker wake up early?", "There aren't any curtains.", "There is a lot of noise.", "The couch is uncomfortable.", "There aren't any curtains yet, so I wake up very early"]
         ] },
       { id: "l10", title: "The party last night",
+        tf: [["T", "There was a band in the garden.", "there was a band in the garden"], ["F", "The food was bad.", "The food was delicious"], ["T", "There was a big cake at midnight.", "At midnight, there was a big cake"]],
         text: "The party last night was great! There were about thirty people, and there was a band in the garden. The food was delicious, but there weren't enough chairs, so we ate standing up. My brother was there, but his wife wasn't. She was at home with a headache. At midnight, there was a big cake.",
         q: [
           ["How many people were there?", "About thirty", "About thirteen", "About twenty", "There were about thirty people"],
@@ -441,6 +465,7 @@
           ["Where was the brother's wife?", "At home", "In the garden", "At work", "She was at home with a headache"]
         ] },
       { id: "l11", title: "A family photo",
+        tf: [["T", "Rose's husband is called Peter.", "His name is Peter"], ["F", "The two girls are the speaker's daughters.", "The two girls are their daughters"], ["F", "The black dog belongs to the speaker.", "The black dog isn't ours"]],
         text: "Look at this photo. This is my sister Rose with her husband. His name is Peter. The two girls are their daughters. The tall boy next to them isn't their son. He's mine! And this is my dog. The black dog isn't ours. It's our neighbor's dog, but it loves us.",
         q: [
           ["Who is Peter?", "Rose's husband", "Rose's son", "Rose's brother", "my sister Rose with her husband. His name is Peter"],
@@ -448,6 +473,7 @@
           ["Whose dog is the black one?", "The neighbor's", "The speaker's", "Peter's", "It's our neighbor's dog"]
         ] },
       { id: "l12", title: "The wrong bag",
+        tf: [["T", "Both bags are blue.", "Yours is blue too"], ["F", "Sarah's bag has a green ribbon.", "mine has a red ribbon"], ["T", "The speaker's name is Sarah Brown.", "that's my name, Sarah Brown"]],
         text: "Excuse me, I think you have my bag. Yours is blue too, but mine has a red ribbon. Look, that's my name, Sarah Brown. Your bag is over there, next to that man. Oh no, he's taking it! Sir! Sir! That bag isn't yours, it's hers!",
         q: [
           ["What color are the bags?", "Blue", "Red", "Brown", "Yours is blue too"],
@@ -455,6 +481,7 @@
           ["What is the man doing?", "Taking the wrong bag", "Buying a bag", "Looking for Sarah", "That bag isn't yours, it's hers!"]
         ] },
       { id: "l13", title: "A phone call to the doctor",
+        tf: [["T", "The husband has a fever.", "He has a fever and a sore throat"], ["F", "The medicine helped a lot.", "it didn't help"], ["F", "The husband is allergic to something.", "he isn't allergic to anything"]],
         text: "Good morning. I'd like to make an appointment for my husband. He has a fever and a sore throat. He took some medicine last night, but it didn't help. Is there anything today? Four o'clock? That's perfect. Our last name is Miller. No, he isn't allergic to anything. Thank you!",
         q: [
           ["Who is sick?", "The husband", "The speaker", "The doctor", "an appointment for my husband"],
@@ -462,6 +489,7 @@
           ["What time is the appointment?", "At four", "At five", "In the morning", "Four o'clock? That's perfect"]
         ] },
       { id: "l14", title: "The best day of the vacation",
+        tf: [["F", "It was sunny all day.", "In the morning, it rained a lot"], ["T", "They found a small restaurant.", "found a small restaurant"], ["F", "The restaurant had forty tables.", "There were only four tables!"]],
         text: "The best day of our vacation was a Tuesday. In the morning, it rained a lot, so we stayed at the hotel and played cards. After lunch, the sun came out, and we rented two bikes. We went along the beach and found a small restaurant. There were only four tables! We ate fresh fish and watched the sunset. It was perfect.",
         q: [
           ["What did they do in the morning?", "They played cards.", "They rode bikes.", "They swam.", "we stayed at the hotel and played cards"],
@@ -469,6 +497,42 @@
           ["What did they eat?", "Fish", "Pizza", "Chicken", "We ate fresh fish"]
         ] }
     ],
+
+    // Sorteios extras das atividades em dupla (perguntas da entrevista e desafios do diálogo).
+    duoExtras: {
+      "questions": [
+            "What did you have for breakfast today?",
+            "What was the last film you watched?",
+            "Where did you go on your last vacation?",
+            "What do you usually do on Sunday mornings?",
+            "What is your favorite place in our city?",
+            "What did you do last New Year's Eve?",
+            "What song do you love right now?",
+            "What do you want to learn this year?",
+            "What did you do yesterday evening?",
+            "Who did you talk to today?",
+            "What is your favorite season? Why?",
+            "What was your first job?",
+            "What do you like to cook?",
+            "What was the best gift you ever got?",
+            "What time did you wake up today?",
+            "What do you do when it rains?",
+            "Where were you at this time yesterday?",
+            "What makes you laugh?",
+            "What was difficult for you this week?",
+            "Where do you want to travel next?"
+      ],
+      "twists": [
+            "Façam de novo, mas a Pessoa A está com muita pressa.",
+            "Façam de novo bem educados: please, thank you, could you...?",
+            "Um dos dois não entende e pede para repetir: Sorry, could you repeat that?",
+            "Troquem um detalhe: o lugar, o horário ou o preço.",
+            "Façam de novo sem olhar para a tela.",
+            "A Pessoa B está de mau humor e reclama de tudo.",
+            "Contem a cena no passado: Yesterday, we went to...",
+            "Acrescentem uma pergunta nova no meio da conversa."
+      ]
+    },
 
     duo: {
       interview: [

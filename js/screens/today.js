@@ -21,7 +21,7 @@
     var text = Vacation.passageOfDay(day, Lessons.all);
     var duo = Vacation.duoOfDay(day);
     return [
-      { id: "warmup", icon: "warmup", name: "Aquecimento", time: "5 min", desc: "6 questões misturadas, puxando o que você mais erra",
+      { id: "warmup", icon: "warmup", name: "Aquecimento", time: "5 min", desc: "6 questões das aulas e dos cartões, puxando o que você mais erra",
         start: function () { Rounds.start({ kind: "warmup", day: day }); } },
       { id: "cards", icon: "cards", name: "Cartões", time: "3 min",
         desc: esc(Vacation.deckOfDay(day).title) + ": 5 palavras novas" + (due.length ? " e " + due.length + " para revisar" : ""),
