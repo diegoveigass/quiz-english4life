@@ -1,5 +1,5 @@
 // Aula 3 — Present Simple x Present Continuous (misturados) + leitura
-// Baseado nos exercícios de: aula_3_31_08_26 (Perfect English Grammar, Test-English,
+// Baseado nos exercícios de: lesson_03_2026-08-31 (Perfect English Grammar, Test-English,
 // leitura "daily routines", Murphy unidades 22-29). Frases e texto originais.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -8,7 +8,7 @@
     id: "aula3",
     label: "Aula 3",
     dateLabel: "31/08/2026",
-    folder: "aula_3_31_08_26",
+    folder: "lesson_03_2026-08-31",
 
     theory: {
       title: "Simple Present x Present Continuous: qual usar?",

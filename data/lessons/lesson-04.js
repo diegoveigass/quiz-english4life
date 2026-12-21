@@ -1,6 +1,6 @@
 // Aula 4 — Stative x Dynamic Verbs (verbos de estado x verbos de ação) + verbos com sentido
 // duplo (think, look, see, have, be, taste) no simples x contínuo.
-// Baseado nos exercícios de: aula_4_14_09_26 (worksheet "Present Simple vs. Continuous" B1-B2
+// Baseado nos exercícios de: lesson_04_2026-09-14 (worksheet "Present Simple vs. Continuous" B1-B2
 // da Linguahouse — seções de stative verbs, "always" + contínuo e verbos de duplo sentido — e
 // na correção de tarefa da aula ao vivo de 14/09, que revisou -es/-ies, have→has, plural
 // irregular child→children, ordem da pergunta, "ever", "listen to" e "go home" sem preposição).
@@ -18,7 +18,7 @@
     id: "aula4",
     label: "Aula 4",
     dateLabel: "14/09/2026",
-    folder: "aula_4_14_09_26",
+    folder: "lesson_04_2026-09-14",
 
     theory: {
       title: "Stative x Dynamic Verbs: quando o verbo NÃO pode ir pro contínuo",

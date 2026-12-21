@@ -69,7 +69,7 @@
 </style>
 <script>
   // Aplica o tema salvo antes da primeira pintura, pra não "piscar" branco ao abrir no escuro.
-  // A troca em si (botão, persistência) fica em js/theme.js.
+  // A troca em si (botão, persistência) fica em js/core/theme.js.
   (function () {
     var saved = null;
     try { saved = localStorage.getItem("quizEnglish4Life.theme.v1"); } catch (e) {}
@@ -129,29 +129,29 @@
     Roda 100% local no seu navegador — nada é enviado para a internet. Progresso salvo neste navegador.
   </footer>
 
-  <!-- Dados das aulas (adicionar uma aula nova = criar data/aulaN.js + incluir aqui) -->
-  <script src="data/aula1.js"></script>
-  <script src="data/aula2.js"></script>
-  <script src="data/aula3.js"></script>
-  <script src="data/aula4.js"></script>
-  <script src="data/aula5.js"></script>
-  <script src="data/aula6.js"></script>
-  <script src="data/aula7.js"></script>
-  <script src="data/aula8.js"></script>
-  <script src="data/aula9.js"></script>
-  <script src="data/aula10.js"></script>
-  <script src="data/aula11.js"></script>
-  <script src="data/aula12.js"></script>
-  <script src="data/aula13.js"></script>
-  <script src="data/aula14.js"></script>
-  <script src="data/ferias.js"></script>
+  <!-- Dados das aulas (adicionar uma aula nova = criar data/lessons/lesson-NN.js + incluir aqui) -->
+  <script src="data/lessons/lesson-01.js"></script>
+  <script src="data/lessons/lesson-02.js"></script>
+  <script src="data/lessons/lesson-03.js"></script>
+  <script src="data/lessons/lesson-04.js"></script>
+  <script src="data/lessons/lesson-05.js"></script>
+  <script src="data/lessons/lesson-06.js"></script>
+  <script src="data/lessons/lesson-07.js"></script>
+  <script src="data/lessons/lesson-08.js"></script>
+  <script src="data/lessons/lesson-09.js"></script>
+  <script src="data/lessons/lesson-10.js"></script>
+  <script src="data/lessons/lesson-11.js"></script>
+  <script src="data/lessons/lesson-12.js"></script>
+  <script src="data/lessons/lesson-13.js"></script>
+  <script src="data/lessons/lesson-14.js"></script>
+  <script src="data/vacation.js"></script>
 
   <!-- Lógica do app -->
-  <script src="js/theme.js"></script>
-  <script src="js/resources.js"></script>
-  <script src="js/progress-store.js"></script>
-  <script src="js/quiz-engine.js"></script>
-  <script src="js/folder-watcher.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="js/core/progress-store.js"></script>
+  <script src="js/core/quiz-engine.js"></script>
+  <script src="js/core/folder-watcher.js"></script>
   <script src="js/vacation.js"></script>
   <script src="js/app.js"></script>
 </body>

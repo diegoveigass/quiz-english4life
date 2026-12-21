@@ -1,6 +1,6 @@
 // Aula 7 — Airport Check-in: perguntas do atendimento (May I see…? / Are you checking…? / Have you left…? /
 // Would you prefer…? / Do you need…?) e perguntas no Present Continuous (planos e ações em andamento).
-// Baseado em: aula_7_05_10_26 (diálogo de check-in, role play e atividade bônus de gramática).
+// Baseado em: lesson_07_2026-10-05 (diálogo de check-in, role play e atividade bônus de gramática).
 // Frases e textos originais, inspirados nos exercícios da pasta.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -9,7 +9,7 @@
     id: "aula7",
     label: "Aula 7",
     dateLabel: "05/10/2026",
-    folder: "aula_7_05_10_26",
+    folder: "lesson_07_2026-10-05",
 
     theory: {
       title: "Airport Check-in: perguntas do atendimento e Present Continuous",

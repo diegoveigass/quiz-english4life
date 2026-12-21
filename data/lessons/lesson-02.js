@@ -1,5 +1,5 @@
 // Aula 2 — Present Continuous (am/is/are + verbo-ing)
-// Baseado nos exercícios de: aula_2_25_08_26 (Murphy Basic Grammar in Use unidades 3-4).
+// Baseado nos exercícios de: lesson_02_2026-08-25 (Murphy Basic Grammar in Use unidades 3-4).
 // Frases originais, não copiadas dos documentos.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -8,7 +8,7 @@
     id: "aula2",
     label: "Aula 2",
     dateLabel: "25/08/2026",
-    folder: "aula_2_25_08_26",
+    folder: "lesson_02_2026-08-25",
 
     theory: {
       title: "Presente contínuo: am/is/are + verbo-ing",

@@ -1,5 +1,5 @@
 // Aula 9 — Possessivos: possessive adjectives (my, your, his...) x possessive pronouns (mine, yours, his...)
-// Baseado em: aula_9_26_10_26 (quadro "Personal Pronouns Chart" com as 5 colunas — subjective, objective,
+// Baseado em: lesson_09_2026-10-26 (quadro "Personal Pronouns Chart" com as 5 colunas — subjective, objective,
 // possessive adjective, possessive pronoun, reflexive — e os links de Test-English (A1 possessive adjectives)
 // e Perfect English Grammar (possessive pronouns and possessive adjectives exercise 1)), e o PDF do Murphy
 // (Basic Grammar in Use, unidades 60-65) com as respostas do Diego: o lote 2 mira nos erros reais das
@@ -12,7 +12,7 @@
     id: "aula9",
     label: "Aula 9",
     dateLabel: "26/10/2026",
-    folder: "aula_9_26_10_26",
+    folder: "lesson_09_2026-10-26",
 
     theory: {
       title: "Possessivos: my x mine, your x yours, her x hers",

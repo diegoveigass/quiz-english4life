@@ -1,5 +1,5 @@
 // Aula 13 — Verbo to be: presente x passado (am/is/are x was/were) e there is/are x there was/were.
-// Baseado em: aula_13_30_11_26 (aux.txt com os links Test-English "There is, there are / there was,
+// Baseado em: lesson_13_2026-11-30 (aux.txt com os links Test-English "There is, there are / there was,
 // there were" e English-Room "Verb to be (Present and Past Tenses)", que mistura am/is/are/was/were e
 // inclui frases com -ing). A aula 12 já cobre there is/are a fundo; aqui o foco é a troca de tempo.
 // Frases, textos e áudios originais. Listening usa a voz do navegador (`listen` e `audio`).
@@ -10,7 +10,7 @@
     id: "aula13",
     label: "Aula 13",
     dateLabel: "30/11/2026",
-    folder: "aula_13_30_11_26",
+    folder: "lesson_13_2026-11-30",
 
     theory: {
       title: "Verbo to be: presente x passado (am/is/are → was/were)",

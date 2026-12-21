@@ -1,5 +1,5 @@
 // Aula 10 — Reflexivos (myself, each other) + possessivo -'s e Whose (Murphy unidades 64 e 65)
-// Baseado em: aula_10_09_11_26 (PDF do Murphy, Basic Grammar in Use, unidades 64-65, e os links de
+// Baseado em: lesson_10_2026-11-09 (PDF do Murphy, Basic Grammar in Use, unidades 64-65, e os links de
 // Test-English sobre reflexive pronouns e whose / possessive 's). As unidades 60-63 (pronomes e
 // possessivos) já foram cobertas na Aula 9, então ficam de fora aqui.
 // Frases e textos originais, inspirados nos exercícios da pasta.
@@ -10,7 +10,7 @@
     id: "aula10",
     label: "Aula 10",
     dateLabel: "09/11/2026",
-    folder: "aula_10_09_11_26",
+    folder: "lesson_10_2026-11-09",
 
     theory: {
       title: "Reflexivos (myself, each other) e possessivo -'s (Kate's camera, whose...?)",

@@ -1,5 +1,5 @@
 // Aula 12 — There is / There are (e there x it, there was / there were, descrever um cômodo).
-// Baseado em: aula_12_23_11_26 (Murphy, Basic Grammar in Use 3rd ed., unidade 38 "there is / there
+// Baseado em: lesson_12_2026-11-23 (Murphy, Basic Grammar in Use 3rd ed., unidade 38 "there is / there
 // are" — págs. 76-77 — e os links do aux.txt: Test-English "There is, there are / there was, there
 // were", Test-English listening A1 "Describing rooms (there is/are, prep. of place)" e ELLLO A1-21
 // "There is / There are"). Frases, textos e áudios originais, inspirados nos exercícios da pasta.
@@ -11,7 +11,7 @@
     id: "aula12",
     label: "Aula 12",
     dateLabel: "23/11/2026",
-    folder: "aula_12_23_11_26",
+    folder: "lesson_12_2026-11-23",
 
     theory: {
       title: "There is / There are (há, tem, existe)",

@@ -1,5 +1,5 @@
 // Aula 1 — Verbo "to be" no presente (am/is/are)
-// Baseado nos exercícios de: aula_1_17_08_26 (Test-English "to be", Perfect English Grammar,
+// Baseado nos exercícios de: lesson_01_2026-08-17 (Test-English "to be", Perfect English Grammar,
 // Murphy Basic Grammar in Use unidades 1-2). Frases originais, não copiadas dos documentos.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -8,7 +8,7 @@
     id: "aula1",
     label: "Aula 1",
     dateLabel: "17/08/2026",
-    folder: "aula_1_17_08_26",
+    folder: "lesson_01_2026-08-17",
 
     theory: {
       title: "O verbo to be no presente: am / is / are",

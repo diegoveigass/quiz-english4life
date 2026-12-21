@@ -1,5 +1,5 @@
 // Aula 8 — Pronomes: I/me/my/mine/myself, 's (posse) e this/that/these/those + listening.
-// Baseado em: aula_8_19_10_26 (Murphy unidades 60-65, quadro de pronomes, aula.txt com this/that/these/those
+// Baseado em: lesson_08_2026-10-19 (Murphy unidades 60-65, quadro de pronomes, aula.txt com this/that/these/those
 // e os links de listening: ELLLO "Time Habits", Test-English "What are you doing?" e "How often do you...?").
 // Frases e textos originais, inspirados nos exercícios da pasta.
 // Listening: o áudio é gerado pela voz do navegador (campos `listen` nas perguntas e `audio` nas passagens).
@@ -10,7 +10,7 @@
     id: "aula8",
     label: "Aula 8",
     dateLabel: "19/10/2026",
-    folder: "aula_8_19_10_26",
+    folder: "lesson_08_2026-10-19",
 
     theory: {
       title: "Pronomes pessoais, possessivos e reflexivos (+ this/that/these/those)",

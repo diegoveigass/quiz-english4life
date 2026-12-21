@@ -1,5 +1,5 @@
 // Aula 6 — Air Travel: perguntas x pedidos (may/can/could), instruções x anúncios e vocabulário
-// de aeroporto. Baseado em: aula_6_28_09_26 (worksheet Linguahouse pre-int A2-B1 "Air Travel").
+// de aeroporto. Baseado em: lesson_06_2026-09-28 (worksheet Linguahouse pre-int A2-B1 "Air Travel").
 // Frases e textos originais, inspirados nos exercícios da pasta.
 (function () {
   window.QUIZ_AULAS = window.QUIZ_AULAS || [];
@@ -8,7 +8,7 @@
     id: "aula6",
     label: "Aula 6",
     dateLabel: "28/09/2026",
-    folder: "aula_6_28_09_26",
+    folder: "lesson_06_2026-09-28",
 
     theory: {
       title: "Air Travel: perguntas, pedidos, instruções e anúncios",

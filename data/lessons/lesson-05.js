@@ -1,5 +1,5 @@
 // Aula 5 — Vocabulário: Daily routines (rotina diária) + Everyday problems (problemas do dia a dia)
-// Baseado nos exercícios de: aula_5_21_09_26 (Cambridge, English Vocabulary in Use pre-int/int:
+// Baseado nos exercícios de: lesson_05_2026-09-21 (Cambridge, English Vocabulary in Use pre-int/int:
 // unidade 48 "Daily routines" — sleep, food, keeping clean, work, evenings, housework — e unidade
 // 52 "Everyday problems" — something wrong with, out of order, dropped/broke/spilt/burnt, run out
 // of, missed the bus, left x forgot) e nos sites de apoio indicados (languageguide.org,
@@ -21,7 +21,7 @@
     id: "aula5",
     label: "Aula 5",
     dateLabel: "21/09/2026",
-    folder: "aula_5_21_09_26",
+    folder: "lesson_05_2026-09-21",
 
     theory: {
       title: "Vocabulário: rotina diária e pequenos problemas do dia a dia",

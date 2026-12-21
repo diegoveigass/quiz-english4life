@@ -1,6 +1,6 @@
 // Aula 14 — Passado: simple past (regulares e irregulares), didn't / Did...?, past continuous
 // (was/were + -ing), past continuous x simple past (when / while) e used to.
-// Baseado em: aula_14_14_12_26 (Murphy, Basic Grammar in Use, unid. 11-15, págs. 22-31, sem respostas
+// Baseado em: lesson_14_2026-12-14 (Murphy, Basic Grammar in Use, unid. 11-15, págs. 22-31, sem respostas
 // preenchidas) + aux.txt (News in Levels: carro que afunda no gelo, bebê que embarca sozinho num ônibus,
 // crianças que param um ônibus; ESL-Lab e Perfect English Grammar: past continuous).
 // Frases, textos e áudios originais, inspirados nesses materiais. Listening usa a voz do navegador.
@@ -11,7 +11,7 @@
     id: "aula14",
     label: "Aula 14",
     dateLabel: "14/12/2026",
-    folder: "aula_14_14_12_26",
+    folder: "lesson_14_2026-12-14",
 
     theory: {
       title: "Passado: simple past, past continuous e used to",

@@ -1,5 +1,5 @@
 // Aula 11 — Pronomes indefinidos: something, anybody, nothing, everywhere... (some-/any-/no-/every-)
-// Baseado em: aula_11_17_11_26 (Oxford Practice Grammar Basic, unidade 62 "Something, anybody,
+// Baseado em: lesson_11_2026-11-17 (Oxford Practice Grammar Basic, unidade 62 "Something, anybody,
 // nothing, etc." — págs. 134-135 — e o quadro de uso some-/any-/no-/every- em afirmativa,
 // negativa e pergunta). Links indicados na pasta (aux.txt): Test-English, British Council, Ellii.
 // Frases e textos originais, inspirados nos exercícios da pasta.
@@ -10,7 +10,7 @@
     id: "aula11",
     label: "Aula 11",
     dateLabel: "17/11/2026",
-    folder: "aula_11_17_11_26",
+    folder: "lesson_11_2026-11-17",
 
     theory: {
       title: "Pronomes indefinidos: something, anybody, nothing, everywhere...",
