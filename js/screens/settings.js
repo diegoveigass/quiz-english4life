@@ -1,9 +1,10 @@
-// Ajustes (#/settings): tema e verificação de aulas novas na pasta do curso.
+// Ajustes (#/settings): tema, meta diária, backup e verificação de aulas novas na pasta do curso.
 (function () {
   var esc = UI.esc;
   var scanning = false;
   // Cada varredura tem um número: se outra começar, o que a anterior ainda responder é ignorado.
   var scanRun = 0;
+  var incoming = null; // backup lido, esperando confirmação
 
   Screens.settings = function () {
     var themes = { system: "Igual ao do aparelho", light: "Claro", dark: "Escuro" };
@@ -12,21 +13,63 @@
       '<section><fieldset data-theme><legend style="font-size:var(--text-l);font-weight:700;margin-bottom:.75rem">Tema</legend>' + Object.keys(themes).map(function (t) {
         return '<label class="choice"><input type="radio" name="theme" value="' + t + '"' + (Theme.choice() === t ? " checked" : "") + "><span>" + themes[t] + "</span></label>";
       }).join("") + "</fieldset></section>" +
+      '<section class="section"><fieldset data-goal><legend style="font-size:var(--text-l);font-weight:700;margin-bottom:.75rem">Meta diária</legend>' + Habit.GOALS.map(function (g) {
+        return '<label class="choice"><input type="radio" name="goal" value="' + g + '"' + (Habit.goal() === g ? " checked" : "") + "><span>" + g + " minutos</span></label>";
+      }).join("") + "</fieldset></section>" +
       '<section class="section stack"><h2>Aulas novas</h2><p>Procura na pasta do curso as aulas que ainda não têm exercícios. Funciona no computador onde a pasta está.</p>' +
       UI.btn("scan", "Verificar pasta do curso") + '<div data-scan role="status"></div></section>' +
-      '<section class="section"><h2>Seu progresso</h2><p>Fica salvo só neste navegador. Em outro aparelho, a contagem começa do zero.</p></section>',
+      '<section class="section stack"><h2>Seu progresso</h2><p>Fica salvo só neste navegador. Salve uma cópia de vez em quando, ou para levar a outro aparelho.</p>' +
+      '<div class="btn-row">' + UI.btn("export", "Salvar cópia") + UI.btn("import", "Restaurar cópia") + '</div><div data-backup role="status"></div></section>',
       {
         title: "Ajustes",
         handlers: {
           scan: function () { startScan(false); },
           repick: function () { startScan(true); },
           alt: scanWithInput,
-          copy: copyPrompt
+          copy: copyPrompt,
+          "export": Backup.exportFile,
+          "import": pickBackup,
+          restore: restoreBackup,
+          cancel: function () { incoming = null; showBackup(""); }
         }
       }
     );
     UI.el("view").querySelector("[data-theme]").addEventListener("change", function (evt) { Theme.set(evt.target.value); });
+    UI.el("view").querySelector("[data-goal]").addEventListener("change", function (evt) { Habit.setGoal(Number(evt.target.value)); });
   };
+
+  // ---------- Backup ----------
+
+  function showBackup(html) {
+    var box = UI.el("view").querySelector("[data-backup]");
+    if (box) box.innerHTML = html && '<div class="panel stack">' + html + "</div>";
+  }
+
+  function pickBackup() {
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.addEventListener("change", function () {
+      if (!input.files.length) return;
+      input.files[0].text().then(function (text) {
+        incoming = Backup.parse(text);
+        showBackup("<p><strong>Restaurar a cópia de " + esc(incoming.savedAt.split("-").reverse().join("/")) + "?</strong><br>O progresso salvo neste navegador será substituído. Isso não pode ser desfeito.</p>" +
+          '<div class="btn-row">' + UI.btn("restore", "Substituir meu progresso", "btn-wrong") + UI.btn("cancel", "Cancelar") + "</div>");
+      }).catch(function () {
+        incoming = null;
+        showBackup("<p>Este arquivo não é uma cópia válida do English4Life. Nada foi alterado.</p>");
+      });
+    });
+    input.click();
+  }
+
+  function restoreBackup() {
+    if (!incoming) return;
+    try { Backup.restore(incoming); } catch (e) {
+      return showBackup("<p>O navegador não conseguiu gravar a cópia. Seu progresso continua como estava.</p>");
+    }
+    location.reload();
+  }
 
   // ---------- Varredura ----------
 

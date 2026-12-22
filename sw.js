@@ -1,6 +1,6 @@
 // Uso sem internet. Com rede, sempre busca a versão mais nova e atualiza a cópia; sem rede, usa a cópia.
 // A lista de arquivos sai do próprio index.html, então uma aula nova não exige mexer aqui.
-var CACHE = "english4life-v1";
+var CACHE = "english4life-v2";
 var EXTRAS = ["fonts/atkinson-hyperlegible-next.woff2", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (evt) {

@@ -153,7 +153,13 @@
 
   // Sorteia perguntas avulsas das aulas; tópicos com mais erro no histórico saem com mais frequência.
   // inTheme(aula, pergunta) marca as que são do tema da semana, e themed diz quantas vêm dele.
-  function drawQuestions(aulas, getStats, size, themed, inTheme) {
+  // lastSeen(id), opcional, diminui a chance do que apareceu há pouco tempo.
+  function drawQuestions(aulas, getStats, size, themed, inTheme, lastSeen) {
+    var now = Math.floor(Date.now() / 86400000);
+    function freshness(q) {
+      var age = now - (lastSeen ? lastSeen(q.id) : 0);
+      return age < 7 ? 0.05 : age < 30 ? 0.4 : 1;
+    }
     var cache = {};
     function weight(aula, topic) {
       var key = aula.id + "::" + topic;
@@ -166,7 +172,7 @@
     var all = [];
     aulas.forEach(function (aula) {
       (aula.questions || []).forEach(function (q) {
-        all.push({ item: { question: q, aulaId: aula.id }, weight: weight(aula, q.topic), inTheme: inTheme(aula, q) });
+        all.push({ item: { question: q, aulaId: aula.id }, weight: weight(aula, q.topic) * freshness(q), inTheme: inTheme(aula, q) });
       });
     });
     var chosen = [];
@@ -189,7 +195,7 @@
   // qualquer aula. O vocabulário vem das palavras já treinadas nos cartões (nível mais baixo primeiro)
   // ou, se ainda forem poucas, das palavras dos dias anteriores. store é opcional; sem ele, lê o que
   // está salvo neste navegador.
-  function buildWarmup(day, aulas, getStats, size, store) {
+  function buildWarmup(day, aulas, getStats, size, store, lastSeen) {
     var theme = themeOfDay(day);
     var seen = (store || load()).cards;
     var ids = QuizEngine.shuffle(Object.keys(seen).filter(cardById))
@@ -199,13 +205,13 @@
       .map(function (id) { return cardQuestion(cardById(id), QuizEngine.shuffle(SINGLE_FORMATS)[0]); });
     var lessons = drawQuestions(aulas, getStats, size - vocab.length, 4, function (aula, q) {
       return !!((theme.aulas && theme.aulas.indexOf(aula.id) !== -1) || (theme.topics && theme.topics.indexOf(q.topic) !== -1));
-    });
+    }, lastSeen);
     return QuizEngine.shuffle(lessons.concat(vocab));
   }
 
   // Revisão fora das férias: qualquer aula, puxando o que mais erra.
-  function buildReview(aulas, getStats, size) {
-    return drawQuestions(aulas, getStats, size, 0, function () { return false; });
+  function buildReview(aulas, getStats, size, lastSeen) {
+    return drawQuestions(aulas, getStats, size, 0, function () { return false; }, lastSeen);
   }
 
   function escapeRegExp(s) {
@@ -391,7 +397,7 @@
 
   window.Vacation = {
     ID: ID, DATA: DATA, TOTAL_DAYS: TOTAL_DAYS, MAX_REVIEW: MAX_REVIEW, CARDS: CARDS, DUO_ORDER: DUO_ORDER, DUO_LABELS: DUO_LABELS,
-    todayIso: todayIso, todayIndex: todayIndex, isActivePeriod: isActivePeriod, formatDate: formatDate,
+    todayIso: todayIso, addDays: addDays, todayIndex: todayIndex, isActivePeriod: isActivePeriod, formatDate: formatDate,
     dateOfDay: function (day) { return addDays(DATA.start, day); },
     cardById: cardById, newCards: newCards, deckOfDay: deckOfDay, themeOfDay: themeOfDay,
     passageOfDay: passageOfDay, duoOfDay: duoOfDay, tabooWords: tabooWords, duoContent: duoContent,

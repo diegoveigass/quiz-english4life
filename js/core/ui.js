@@ -16,6 +16,7 @@
     sound: '<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
     stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
     warmup: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    review: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',
     pair: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M19 14.5A7 7 0 0 1 22 21"/>',
     phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
   };

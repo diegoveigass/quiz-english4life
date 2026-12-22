@@ -110,6 +110,20 @@ a.row:hover, button.row:hover { background: var(--sunken); }
 .choice.is-right input, .choice.is-wrong input { display: none; }
 .locked .choice { cursor: default; }
 
+/* ---------- Montar a frase (ajuda) ---------- */
+.help { margin-top: .75rem; }
+.tiles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tiles .btn { font-weight: 400; }
+.tiles .btn:disabled { visibility: hidden; }
+.tiles-line { min-height: 4.25rem; padding: .625rem; margin-bottom: .75rem; border: 1.5px dashed var(--control-line); border-radius: var(--radius); background: var(--surface); }
+.tiles-line.is-right { border: 1.5px solid var(--right); background: var(--right-tint); }
+.tiles-line.is-wrong { border: 1.5px solid var(--wrong); background: var(--wrong-tint); }
+.locked .tiles-bank, .locked .help { display: none; }
+
+/* ---------- Sequência e meta ---------- */
+.habit { margin-top: 1rem; }
+.habit p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .375rem; }
+
 /* ---------- Tela cheia: exercício, cartões e dupla ---------- */
 .stage { min-height: 100dvh; display: flex; flex-direction: column; max-width: var(--column); margin: 0 auto; }
 .stage-top { display: flex; align-items: center; gap: .75rem; padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem .25rem; }

@@ -48,6 +48,16 @@
       .slice(0, limit);
   }
 
+  // Outra questão do mesmo tema na mesma aula, de preferência ainda não vista, ou null.
+  function sibling(aulaId, topic, excludeIds) {
+    var aula = byId(aulaId);
+    if (!aula) return null;
+    var seen = ProgressStore.seenLookup();
+    return QuizEngine.freshFirst(aula.questions.filter(function (q) {
+      return q.topic === topic && excludeIds.indexOf(q.id) === -1;
+    }), function (q) { return seen(q.id); })[0] || null;
+  }
+
   // { topic: [aulaId, ...] }, usado na migração do histórico antigo.
   function topicOwners() {
     var map = {};
@@ -59,6 +69,6 @@
 
   window.Lessons = {
     all: all, number: number, byId: byId, newestFirst: newestFirst, topics: topics, topicLabel: topicLabel,
-    practised: practised, score: score, weakTopics: weakTopics, topicOwners: topicOwners
+    practised: practised, score: score, weakTopics: weakTopics, sibling: sibling, topicOwners: topicOwners
   };
 })();

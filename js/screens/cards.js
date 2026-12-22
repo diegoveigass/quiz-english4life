@@ -77,6 +77,7 @@
     c.count = 0;
     c.score = { A: 0, B: 0 };
     c.flipped = false;
+    Habit.begin();
     renderCard();
     if (mode === "ear") Speech.speak(c.queue[0].en, 0.9);
   }
@@ -118,6 +119,7 @@
   function answer(ok, player) {
     var card = c.queue.shift();
     Speech.stop();
+    Habit.tick(60);
     if (!c.seen[card.id]) {
       c.seen[card.id] = true;
       if (ok) c.right += 1;
@@ -138,6 +140,7 @@
   }
 
   function finish() {
+    Habit.complete();
     if (c.day != null) Vacation.markDone(c.day, "cards");
     var s = c.score;
     var result = c.mode !== "duo" ? c.right + " de " + c.total + " de primeira"
@@ -145,7 +148,7 @@
       : "Pessoa " + (s.A > s.B ? "A" : "B") + " venceu por " + Math.max(s.A, s.B) + " a " + Math.min(s.A, s.B);
     UI.mount(
       '<div class="stage"><div class="stage-body stack" style="padding-top:3rem"><h1 class="score">' + result + "</h1>" +
-      "<p>As palavras voltam para revisão nos próximos dias. As que você errou voltam amanhã.</p></div>" +
+      "<p>As palavras voltam para revisão nos próximos dias. As que você errou voltam amanhã.</p>" + Habit.panelHtml() + "</div>" +
       '<div class="dock btn-pair">' + UI.btn("again", "Treinar de outro jeito") + UI.btn("exit", "Concluir", "btn-primary") + "</div></div>",
       { title: "Resultado", immersive: true, handlers: { exit: exit, again: chooseMode } }
     );

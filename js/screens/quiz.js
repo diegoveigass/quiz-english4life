@@ -6,6 +6,11 @@
   var session = null;
   var options = []; // opções embaralhadas da pergunta atual (mc e match)
   var transcriptOpen = false;
+  var MAX_EXTRA = 3; // questões a mais por rodada, uma para cada tema errado
+  // Ajuda para frases inteiras: { words, placed, open }. null quando a questão não tem essa ajuda.
+  var tiles = null;
+  var helped = false; // abriu a ajuda nesta questão
+  var typoWarned = false;
 
   function $(sel) { return UI.el("view").querySelector(sel); }
   function $all(sel) { return Array.prototype.slice.call(UI.el("view").querySelectorAll(sel)); }
@@ -19,6 +24,7 @@
   function open() {
     session = Rounds.load();
     if (!session) return Router.replace("#/today");
+    Habit.begin();
     renderQuestion();
   }
 
@@ -86,7 +92,49 @@
         return '<label class="choice"><input type="radio" name="answer" value="' + i + '"><span>' + esc(o) + "</span></label>";
       }).join("") + "</fieldset>";
     }
-    return '<label class="sr-only" for="answer">Sua resposta</label><input id="answer" ' + TYPING + ' enterkeyhint="done" placeholder="Digite sua resposta">';
+    return '<label class="sr-only" for="answer">Sua resposta</label><input id="answer" ' + TYPING + ' enterkeyhint="done" placeholder="Digite sua resposta">' +
+      (tiles ? '<div class="help">' + UI.btn("help", "Preciso de ajuda: montar com palavras") + "</div>" : "");
+  }
+
+  // ---------- Ajuda: montar a frase ----------
+
+  function tileBtn(i, disabled) {
+    return UI.btn("tile", esc(tiles.words[i]), "", 'lang="en" data-i="' + i + '"' + (disabled ? " disabled" : ""));
+  }
+
+  function renderTiles() {
+    $("[data-answer]").innerHTML =
+      '<div class="tiles tiles-line" role="group" aria-label="Sua frase" aria-live="polite">' + tiles.placed.map(function (i) { return tileBtn(i); }).join("") + "</div>" +
+      '<div class="tiles tiles-bank" role="group" aria-label="Palavras">' + tiles.words.map(function (w, i) { return tileBtn(i, tiles.placed.indexOf(i) !== -1); }).join("") + "</div>" +
+      '<p class="help soft small">Toque nas palavras na ordem. Pode sobrar palavra.</p><div class="help">' + UI.btn("type", "Voltar a digitar") + "</div>";
+  }
+
+  function openHelp() {
+    if (session.answered) return;
+    tiles.open = true;
+    helped = true;
+    $("[data-feedback]").innerHTML = "";
+    renderTiles();
+    $(".tiles-bank .btn").focus({ preventScroll: true });
+  }
+
+  function closeHelp() {
+    if (session.answered) return;
+    tiles.open = false;
+    $("[data-answer]").innerHTML = answerHtml(item().question);
+    $("#answer").focus();
+  }
+
+  function moveTile(btn) {
+    if (session.answered) return;
+    var i = Number(btn.getAttribute("data-i"));
+    var at = tiles.placed.indexOf(i);
+    if (at === -1) tiles.placed.push(i);
+    else tiles.placed.splice(at, 1);
+    $("[data-feedback]").innerHTML = "";
+    renderTiles();
+    var focus = (at !== -1 && $('.tiles-bank [data-i="' + i + '"]')) || $(".tiles-bank .btn:not(:disabled)") || $("[data-act=main]");
+    focus.focus({ preventScroll: true });
   }
 
   function prepareOptions(q) {
@@ -105,12 +153,17 @@
     var typing = !isChoice(q) && q.type !== "match";
     session.answered = false;
     transcriptOpen = false;
+    helped = false;
+    typoWarned = false;
+    var words = QuizEngine.sentenceTiles(q);
+    tiles = words && { words: words, placed: [], open: false };
     prepareOptions(q);
+    ProgressStore.markSeen(q.id);
 
     UI.mount(
       '<div class="stage">' +
       UI.stageTop(Math.round((session.index / session.queue.length) * 100), '<span class="sr-only">Questão </span>' + (session.index + 1) + " de " + session.queue.length) +
-      '<div class="stage-body"><p class="topic">' + esc(Lessons.topicLabel(q.topic)) + "</p>" +
+      '<div class="stage-body"><p class="topic">' + (it.extra ? "Mais uma do tema que você errou: " : "") + esc(Lessons.topicLabel(q.topic)) + "</p>" +
       contextHtml(it) +
       '<h1 class="prompt">' + promptHtml(q) + "</h1>" +
       '<div data-answer>' + answerHtml(q) + "</div></div>" +
@@ -122,6 +175,9 @@
         focus: typing && !it.passage && !q.listen ? "#answer, #part-0" : ".prompt",
         handlers: {
           exit: exit,
+          help: openHelp,
+          type: closeHelp,
+          tile: moveTile,
           main: function () { if (session.answered) next(); else check(); },
           transcript: function () {
             transcriptOpen = true;
@@ -143,7 +199,7 @@
     // Enter corrige, ou pula para a próxima lacuna vazia. O preventDefault evita que o mesmo Enter
     // aperte o botão "Próxima", que recebe o foco logo em seguida.
     answer.addEventListener("keydown", function (evt) {
-      if (evt.key !== "Enter" || evt.isComposing) return;
+      if (evt.key !== "Enter" || evt.isComposing || evt.target.closest("button")) return;
       evt.preventDefault();
       if (evt.repeat || session.answered) return;
       var empty = $all("[data-answer] input[type=text]").filter(function (i) { return !i.value.trim(); })[0];
@@ -160,6 +216,7 @@
   // ---------- Correção ----------
 
   function readAnswer(q) {
+    if (tiles && tiles.open) return tiles.placed.length ? tiles.placed.map(function (i) { return tiles.words[i]; }) : null;
     if (QuizEngine.isMultiPart(q)) {
       var parts = $all("[data-answer] .field").map(function (f) { return f.value.trim(); });
       return parts.every(Boolean) ? parts : null;
@@ -178,14 +235,24 @@
     var feedback = $("[data-feedback]");
     if (given === null) {
       feedback.innerHTML = '<p class="verdict is-wrong">' +
-        (isChoice(q) ? "Escolha uma opção primeiro." : QuizEngine.isMultiPart(q) ? "Complete todas as linhas primeiro." : "Digite sua resposta primeiro.") + "</p>";
+        (isChoice(q) ? "Escolha uma opção primeiro." : QuizEngine.isMultiPart(q) ? "Complete todas as linhas primeiro." : tiles && tiles.open ? "Monte a frase primeiro." : "Digite sua resposta primeiro.") + "</p>";
       return;
     }
 
-    var result = QuizEngine.checkAnswer(q, given);
+    var result = tiles && tiles.open ? QuizEngine.checkTiles(q, given) : QuizEngine.checkAnswer(q, given);
+    // Tropeço no teclado: avisa uma vez, sem mostrar a resposta, e deixa corrigir.
+    if (!result.correct && !typoWarned && !(tiles && tiles.open) && QuizEngine.isTypo(q, given)) {
+      typoWarned = true;
+      feedback.innerHTML = '<p class="verdict">Quase. Confira a ortografia e verifique de novo.</p>';
+      $("#answer").focus();
+      return;
+    }
     session.answered = true;
+    Habit.tick();
     session.results.push({ topic: q.topic, correct: result.correct });
     ProgressStore.recordAnswer(it.aulaId || session.source.aulaId, q.topic, result.correct);
+    Mistakes.record({ question: q, passage: it.passage, aulaId: it.aulaId || session.source.aulaId, mistakeId: it.mistakeId }, result.correct && !helped);
+    if (!result.correct) addExtra(it);
     // Salva já apontando para a próxima: recarregar a página não deixa responder a mesma duas vezes.
     if (session.index + 1 < session.queue.length) {
       Rounds.save({ source: session.source, queue: session.queue, index: session.index + 1, results: session.results, startedAt: session.startedAt });
@@ -196,12 +263,23 @@
     markAnswer(q, given, result);
     feedback.setAttribute("data-final", "");
     feedback.innerHTML =
-      '<p class="verdict ' + (result.correct ? "is-right" : "is-wrong") + '">' + UI.icon(result.correct ? "check" : "close", 22) + (result.correct ? "Certo" : "Não foi essa") + "</p>" +
+      '<p class="verdict ' + (result.correct ? "is-right" : "is-wrong") + '">' + UI.icon(result.correct ? "check" : "close", 22) + (result.correct ? (helped ? "Certo, com ajuda" : "Certo") : "Não foi essa") + "</p>" +
       (!result.correct && !QuizEngine.isMultiPart(q) ? "<p>Resposta: <strong>" + esc(expected(q)) + "</strong></p>" : "") +
-      "<p>" + esc(q.explanation) + "</p>";
+      "<p>" + esc(q.explanation) + "</p>" +
+      (result.correct && helped ? '<p class="soft">Ela volta amanhã para você tentar digitar sozinho.</p>' : "");
     var main = $("[data-act=main]");
     main.textContent = session.index + 1 < session.queue.length ? "Próxima" : "Ver resultado";
     main.focus({ preventScroll: true });
+  }
+
+  // Errou: no fim da rodada entra outra questão do mesmo tema, nunca a mesma. Uma por tema.
+  function addExtra(it) {
+    var topic = it.question.topic;
+    var extras = session.queue.filter(function (i) { return i.extra; });
+    if (it.extra || extras.length >= MAX_EXTRA || extras.some(function (i) { return i.question.topic === topic; })) return;
+    var aulaId = it.aulaId || session.source.aulaId;
+    var other = Lessons.sibling(aulaId, topic, session.queue.map(function (i) { return i.question.id; }));
+    if (other) session.queue.push({ question: other, aulaId: aulaId, extra: true });
   }
 
   function expected(q) {
@@ -228,6 +306,9 @@
           f.insertAdjacentHTML("afterend", '<p class="part-expected">Resposta: <strong>' + esc(q.type === "match" ? q.pairs[i].right : q.blanks[i].accept[0]) + "</strong></p>");
         }
       });
+    } else if (tiles && tiles.open) {
+      $(".tiles-line").classList.add(cls(result.correct));
+      $all("[data-answer] .btn").forEach(function (b) { b.disabled = b.closest(".tiles-bank") !== null; });
     } else {
       $("#answer").classList.add(cls(result.correct));
     }
@@ -238,6 +319,7 @@
 
   function next() {
     Speech.stop();
+    Habit.tick(60);
     session.index += 1;
     if (session.index < session.queue.length) renderQuestion();
     else renderSummary();
@@ -275,13 +357,13 @@
       '<div class="stage-body"><p class="soft">' + esc(Rounds.title(session.source)) + "</p>" +
       '<h1 class="score">' + right + " de " + results.length + "</h1>" +
       '<p style="margin-top:.5rem">' + (missed.length
-        ? "Você errou em " + UI.plural(missed.length, "tema", "temas") + ". Eles vão aparecer mais nas próximas revisões."
-        : "Você acertou tudo nesta rodada.") + "</p>" +
+        ? "Você errou em " + UI.plural(missed.length, "tema", "temas") + ". As questões erradas foram para o caderno de erros."
+        : "Você acertou tudo nesta rodada.") + "</p>" + Habit.panelHtml() +
       '<section class="section"><h2>Por tema</h2><ul class="rows">' + ordered.map(function (t) {
         var ok = byTopic[t].right === byTopic[t].total;
         return '<li class="row"><span class="row-main">' + esc(Lessons.topicLabel(t)) + "</span><strong" + (ok ? ' class="done"' : "") + ">" + byTopic[t].right + " de " + byTopic[t].total + "</strong></li>";
       }).join("") + "</ul></section>" + resourcesHtml(missed) + "</div>" +
-      '<div class="dock btn-pair">' + UI.btn("again", "Fazer outra") + UI.btn("exit", "Concluir", "btn-primary") + "</div></div>",
+      '<div class="dock btn-pair">' + (session.source.kind === "mistakes" && !Mistakes.due() ? '<a class="btn" href="#/progress">Ver progresso</a>' : UI.btn("again", "Fazer outra")) + UI.btn("exit", "Concluir", "btn-primary") + "</div></div>",
       {
         title: "Resultado",
         immersive: true,

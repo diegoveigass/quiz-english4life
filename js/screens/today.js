@@ -13,6 +13,11 @@
     return Vacation.dueCards(Vacation.load(), Vacation.todayIso(), exclude || []);
   }
 
+  function mistakesRow() {
+    var due = Mistakes.due();
+    return due ? row("review", "Caderno de erros", UI.plural(Math.min(due, 10), "questão que você errou", "questões que você errou"), "5 min", 'data-act="mistakes"') : "";
+  }
+
   // ---------- Férias ----------
 
   function blocksOf(day) {
@@ -57,19 +62,21 @@
       '<p class="soft">' + (day === Vacation.todayIndex() ? "Hoje, " : "") + Vacation.formatDate(iso) + "</p>" +
       '<h1 style="margin:.25rem 0 .75rem">' + UI.title(theme.title) + "</h1>" +
       '<p class="tip">' + esc(theme.tip) + "</p>" +
+      Habit.panelHtml() +
       '<div class="stack" style="margin-top:1.25rem">' + Rounds.resumeHtml() +
       (next
         ? UI.btn("next", "Começar " + (next.id === "duo" ? "atividade em dupla" : next.name.toLowerCase()), "btn-primary btn-wide")
         : '<p class="panel done"><strong>Treino do dia completo.</strong></p>') + "</div>" +
       '<ul class="rows section" style="margin-top:1.25rem">' + blocks.map(function (b, i) {
         return row(b.icon, b.name, b.desc, b.time, 'data-act="block" data-i="' + i + '"', done[b.id]);
-      }).join("") + "</ul>" +
+      }).join("") + mistakesRow() + "</ul>" +
       '<p class="soft small">Um bloco só já conta como dia feito.</p>' +
       '<section class="section">' + UI.fold("Dia " + (day + 1) + " de " + Vacation.TOTAL_DAYS + ", " + UI.plural(total, "feito", "feitos"), calendarHtml(day, store.days)) + "</section>",
       {
         title: "Hoje",
         handlers: {
           next: function () { next.start(); },
+          mistakes: function () { Rounds.start({ kind: "mistakes" }); },
           block: function (btn) { blocks[Number(btn.getAttribute("data-i"))].start(); }
         }
       }
@@ -84,10 +91,10 @@
     var weak = Lessons.weakTopics(3);
     UI.mount(
       '<p class="soft">' + esc(aula.label) + ", a mais recente</p>" +
-      '<h1 style="margin:.25rem 0 1.25rem">' + UI.title(aula.theory.title) + "</h1>" +
+      '<h1 style="margin:.25rem 0 1.25rem">' + UI.title(aula.theory.title) + "</h1>" + Habit.panelHtml() +
       '<div class="stack">' + Rounds.resumeHtml() + UI.btn("lesson", "Praticar " + esc(aula.label.toLowerCase()), "btn-primary btn-wide") +
       '<a class="btn btn-wide" href="#/lessons/' + aula.id + '">Ver a teoria</a></div>' +
-      '<section class="section"><h2>Revisar</h2><ul class="rows">' +
+      '<section class="section"><h2>Revisar</h2><ul class="rows">' + mistakesRow() +
       row("warmup", "O que você mais erra", weak.length ? weak.map(function (t) { return esc(Lessons.topicLabel(t.topic)); }).join("; ") : "10 questões misturadas de todas as aulas", "5 min", 'data-act="review"') +
       (due.length ? row("cards", "Cartões", UI.plural(due.length, "palavra para revisar", "palavras para revisar"), "3 min", 'data-act="cards"') : "") +
       "</ul></section>",
@@ -95,6 +102,7 @@
         title: "Hoje",
         handlers: {
           lesson: function () { Rounds.start({ kind: "lesson", aulaId: aula.id }); },
+          mistakes: function () { Rounds.start({ kind: "mistakes" }); },
           review: function () { Rounds.start({ kind: "review" }); },
           cards: function () { Screens.cards.play(due); }
         }

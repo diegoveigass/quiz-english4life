@@ -79,7 +79,29 @@
     saveAll(data);
   }
 
+  // Quando cada questão apareceu pela última vez (dia, contado desde 1970), para as rodadas darem
+  // preferência ao que ainda não foi visto.
+  var SEEN_KEY = "quizEnglish4Life.seen.v1";
+
+  function loadSeen() {
+    try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  function markSeen(id) {
+    var seen = loadSeen();
+    seen[id] = Math.floor(Date.now() / 86400000);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {}
+  }
+
+  // Função id -> dia em que apareceu (0 = nunca). Lê o armazenamento uma vez só.
+  function seenLookup() {
+    var seen = loadSeen();
+    return function (id) { return Number(seen[id]) || 0; };
+  }
+
   window.ProgressStore = {
+    markSeen: markSeen,
+    seenLookup: seenLookup,
     recordAnswer: recordAnswer,
     getTopicStats: getTopicStats,
     migrateLegacyIfNeeded: migrateLegacyIfNeeded

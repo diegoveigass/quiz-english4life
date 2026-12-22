@@ -16,10 +16,21 @@ dependências. Nenhuma resposta sai do navegador.
 | Hoje | De 21/12/2026 a 31/01/2027, o treino do dia das férias. Fora disso, a aula mais recente, a revisão do que você mais erra e os cartões que venceram |
 | Aulas | Lista com busca por tema. Cada aula tem Praticar no topo, a teoria em seções e o seu desempenho |
 | Cartões | Revisão espaçada, 14 baralhos e as atividades em dupla |
-| Progresso | Temas para reforçar e acerto por aula |
-| Ajustes | Tema e verificação de aulas novas na pasta do curso |
+| Progresso | Sequência de dias, caderno de erros, temas para reforçar e acerto por aula |
+| Ajustes | Tema, meta diária, cópia do progresso e verificação de aulas novas na pasta do curso |
 
 A rodada em andamento fica salva por 7 dias: dá para sair no meio e continuar depois.
+
+## Como o treino funciona
+
+- **Sem repetição:** cada rodada dá preferência às questões que ainda não apareceram.
+- **Errou:** no fim da rodada entra outra questão do mesmo tema (até 3 por rodada). A errada vai para o
+  caderno de erros e volta no dia seguinte. Quatro dias depois vem outra do mesmo tema; acertando as duas, sai.
+- **Frase inteira se digita.** Quem travar pode abrir a ajuda e montar com as palavras, mas a questão volta
+  no dia seguinte.
+- **Erro de digitação** ganha um aviso e uma nova chance. Erro de gramática ou em tema de ortografia, não.
+- **Sequência:** terminar qualquer rodada, treino de cartões ou atividade em dupla conta o dia. Cada semana
+  tem uma folga; duas faltas seguidas zeram.
 
 ## Estrutura
 
@@ -80,6 +91,7 @@ O site é a branch `main` no GitHub Pages. Ele atualiza cerca de 1 minuto depois
 
 ## Limitações
 
-- O progresso fica no navegador e não passa de um aparelho para outro.
+- O progresso fica no navegador. Para levar a outro aparelho, use Salvar cópia e Restaurar cópia em Ajustes;
+  restaurar substitui o que havia, não junta os dois.
 - A voz depende das que o aparelho tem instaladas. Chrome e Edge costumam ter as melhores.
 - Lembrar a pasta do curso entre visitas só funciona no Chrome e no Edge do computador.

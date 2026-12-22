@@ -87,6 +87,7 @@
     var words = day == null ? Vacation.TOTAL_DAYS - 1 : day;
     var content = Vacation.duoContent(type, set, words);
     d = { type: type, title: content.title, steps: STEPS[type](content), index: 0, open: false, day: day, home: location.hash || "#/today" };
+    Habit.begin();
     Router.go("#/duo");
   }
 
@@ -96,6 +97,7 @@
 
   function move(delta) {
     Speech.stop();
+    Habit.tick(240);
     d.index += delta;
     d.open = false;
     render();
@@ -122,6 +124,8 @@
           prev: function () { move(-1); },
           next: function () {
             if (!last) return move(1);
+            Habit.tick(240);
+            Habit.complete();
             if (d.day != null) Vacation.markDone(d.day, "duo");
             exit();
           }
