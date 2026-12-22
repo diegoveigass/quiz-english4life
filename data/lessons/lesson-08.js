@@ -45,7 +45,7 @@
         "'s para pessoas: my sister's house. Plural regular → só apóstrofo: my parents' car; my friend's house (um amigo) x my friends' house (vários). Para coisas use of: the name of this town, not \"this town's name\".",
         "Whose...? pergunta de quem é: Whose umbrella is this? / Whose is this? Resposta: It's mine. / It's Paul's.",
         "this/that/these/those: this = singular + perto; that = singular + longe; these = plural + perto; those = plural + longe. This is my pen. / Those are your keys.",
-        "Listening (aula): ouça de olho em horários (at 7:30), frequência (always, usually, never) e ações em andamento (is cooking). Use \"Ouvir devagar\" quando precisar e só abra a transcrição no fim. Para mais prática, os mesmos sites da aula: ELLLO (Time Habits) e Test-English (What are you doing? / How often do you…?)."
+        "Listening (aula): ouça de olho em horários (at 7:30), frequência (always, usually, never) e ações em andamento (is cooking). Diminua a velocidade quando precisar e só abra a transcrição no fim. Para mais prática, os mesmos sites da aula: ELLLO (Time Habits) e Test-English (What are you doing? / How often do you…?)."
       ]
     },
 

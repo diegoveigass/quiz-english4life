@@ -92,8 +92,7 @@
       var hit = evt.target.closest("[data-act]");
       if (!hit) return;
       var act = hit.getAttribute("data-act");
-      if (act === "speak") return Speech.speak(hit.getAttribute("data-text"), 0.9);
-      if (act === "speak-slow") return Speech.speak(hit.getAttribute("data-text"), 0.7);
+      if (act === "speak") return Speech.speak(hit.getAttribute("data-text"));
       if (act === "speak-stop") return Speech.stop();
       if (opts.handlers && opts.handlers[act]) opts.handlers[act](hit);
     };

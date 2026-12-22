@@ -163,6 +163,9 @@ a.row:hover, button.row:hover { background: var(--sunken); }
 .flash-meaning { font-size: var(--text-l); }
 .score { font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
 
+.speed { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: var(--text-s); color: var(--ink-soft); }
+.speed select { min-height: 44px; padding: 0 .5rem; border: 1.5px solid var(--control-line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 1rem; }
+
 .speech-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .375rem 0; }
 .line { display: flex; gap: .75rem; padding: .5rem 0; }
 .line b { width: 1.25rem; color: var(--pen); }

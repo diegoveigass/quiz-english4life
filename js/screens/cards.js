@@ -79,7 +79,7 @@
     c.flipped = false;
     Habit.begin();
     renderCard();
-    if (mode === "ear") Speech.speak(c.queue[0].en, 0.9);
+    if (mode === "ear") Speech.speak(c.queue[0].en);
   }
 
   function renderCard() {
@@ -88,12 +88,12 @@
     var face;
     if (c.flipped) {
       face = '<h1 class="flash-word" lang="en">' + esc(card.en) + '</h1><p class="flash-meaning">' + esc(card.pt) + '</p><p class="soft" lang="en">' + esc(card.ex) + "</p>" +
-        '<div class="btn-row" style="justify-content:center">' + UI.speakBtn(card.en, "Palavra") + UI.speakBtn(card.ex, "Frase") + "</div>";
+        '<div class="btn-row" style="justify-content:center">' + UI.speakBtn(card.en, "Palavra") + UI.speakBtn(card.ex, "Frase") + "</div>" + Speech.speedControl();
     } else {
       face = c.mode === "ear" ? '<h1 class="flash-meaning">Que palavra é essa?</h1>'
         : c.mode === "pt" ? '<h1 class="flash-word">' + esc(card.pt) + "</h1>"
         : '<h1 class="flash-word" lang="en">' + esc(card.en) + "</h1>";
-      if (c.mode !== "pt") face += UI.speakBtn(card.en, "Ouvir");
+      if (c.mode !== "pt") face += UI.speakBtn(card.en, "Ouvir") + Speech.speedControl();
     }
     UI.mount(
       '<div class="stage">' + UI.stageTop(Math.round(((c.total - Math.min(c.queue.length, c.total)) / c.total) * 100), c.queue.length === 1 ? "Última carta" : "Faltam " + c.queue.length) +
@@ -136,7 +136,7 @@
     c.flipped = false;
     if (!c.queue.length) return finish();
     renderCard();
-    if (c.mode === "ear") Speech.speak(c.queue[0].en, 0.9);
+    if (c.mode === "ear") Speech.speak(c.queue[0].en);
   }
 
   function finish() {

@@ -189,6 +189,48 @@ check(JSON.stringify(saved) === beforeRestore, "backup não voltou igual");
   check(refused, "backup inválido aceito: " + bad);
 });
 
+// Velocidade dos áudios: vale na fala, fica salva e, no meio de um texto, recomeça só a frase atual.
+(function () {
+  var spoken = [], store = {};
+  var synth = { speaking: false, getVoices: function () { return []; }, speak: function (u) { spoken.push(u); synth.speaking = true; }, cancel: function () { synth.speaking = false; } };
+  function load() {
+    var c = {
+      navigator: { vendor: "", userAgent: "" }, speechSynthesis: synth, document: { addEventListener: function () {} },
+      SpeechSynthesisUtterance: function (text) { this.text = text; }, setTimeout: setTimeout, clearTimeout: clearTimeout,
+      localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = v; } }
+    };
+    c.window = c;
+    vm.runInContext(fs.readFileSync(path.join(root, "js/core/speech.js"), "utf8"), vm.createContext(c));
+    return c.Speech;
+  }
+  function log() { return spoken.map(function (u) { return u.text + u.rate; }).join("|"); }
+  var S = load();
+  check(S.RATES.join() === "0.5,0.75,1,1.25,1.5,2" && S.rate() === 1, "velocidades ou padrão errados");
+  S.setRate(0.75);
+  check(!spoken.length, "mudar a velocidade parado não deveria falar");
+  S.speak("One. Two. Three.");
+  check(log() === "One.0.75|Two.0.75|Three.0.75", "fala fora da velocidade: " + log());
+  var old = spoken;
+  old[1].onstart();
+  spoken = [];
+  S.setRate(1.5);
+  check(log() === "Two.1.5|Three.1.5", "não recomeçou da frase atual: " + log());
+  old[2].onend(); // aviso atrasado da fala cancelada
+  var latest;
+  spoken = [];
+  S.setRate(2);
+  check(log() === "Two.2|Three.2", "aviso de fala cancelada parou o áudio: " + log());
+  latest = spoken;
+  latest[1].onend();
+  spoken = [];
+  S.setRate(0.5);
+  check(!spoken.length, "falou de novo depois de terminar");
+  S.setRate(3);
+  check(load().rate() === 0.5, "velocidade não ficou salva, ou aceitou valor inválido");
+  store["quizEnglish4Life.speed.v1"] = "{";
+  check(load().rate() === 1, "velocidade estragada deveria voltar a 1x");
+})();
+
 [["lesson_01_2026-08-17", 1], ["aula_15_01_02_27", 15], ["lessons", null], ["lesson_x", null]].forEach(function (t) {
   check(ctx.FolderWatcher.lessonNumber(t[0]) === t[1], "lessonNumber errado para " + t[0]);
 });

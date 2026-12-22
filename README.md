@@ -17,7 +17,7 @@ dependências. Nenhuma resposta sai do navegador.
 | Aulas | Lista com busca por tema. Cada aula tem Praticar no topo, a teoria em seções e o seu desempenho |
 | Cartões | Revisão espaçada, 14 baralhos e as atividades em dupla |
 | Progresso | Sequência de dias, caderno de erros, temas para reforçar e acerto por aula |
-| Ajustes | Tema, meta diária, cópia do progresso e verificação de aulas novas na pasta do curso |
+| Ajustes | Tema, meta diária, velocidade dos áudios, cópia do progresso e verificação de aulas novas na pasta do curso |
 
 A rodada em andamento fica salva por 7 dias: dá para sair no meio e continuar depois.
 
@@ -29,6 +29,8 @@ A rodada em andamento fica salva por 7 dias: dá para sair no meio e continuar d
 - **Frase inteira se digita.** Quem travar pode abrir a ajuda e montar com as palavras, mas a questão volta
   no dia seguinte.
 - **Erro de digitação** ganha um aviso e uma nova chance. Erro de gramática ou em tema de ortografia, não.
+- **Velocidade dos áudios:** de 0.5x a 2x, junto dos botões de ouvir e em Ajustes. A escolha fica salva no
+  aparelho e vale para todos os áudios. Mudar durante a fala recomeça a frase atual.
 - **Em dupla é opcional** no treino das férias: o dia fica completo sem ela, e o calendário marca os dias em que foi feita.
 - **Sequência:** terminar qualquer rodada, treino de cartões ou atividade em dupla conta o dia. Cada semana
   tem uma folga; duas faltas seguidas zeram.

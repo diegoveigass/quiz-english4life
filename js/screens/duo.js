@@ -107,13 +107,15 @@
     var step = d.steps[d.index];
     var covered = step.secret && !d.open;
     var last = d.index === d.steps.length - 1;
+    // Passos com botões de ouvir soltos ganham a velocidade no topo; Speech.controls já traz a sua.
+    var speed = /data-act="speak"/.test(step.html) && !/data-speed/.test(step.html) ? Speech.speedControl() : "";
     var forward = covered ? UI.btn("open", "Estou com o celular", "btn-primary") : UI.btn("next", last ? "Terminar" : "Próximo passo", "btn-primary");
     UI.mount(
       '<div class="stage">' + UI.stageTop(Math.round((d.index / d.steps.length) * 100), "Passo " + (d.index + 1) + " de " + d.steps.length) +
       '<div class="stage-body"><p class="topic">' + Vacation.DUO_LABELS[d.type].name + ": " + esc(d.title) + "</p>" +
       (covered
         ? '<div class="flash">' + UI.icon("phone", 48) + "<h1>Passe o celular para a Pessoa " + step.who + '</h1><p class="soft">A outra pessoa não pode ver a tela.</p></div>'
-        : '<h1 style="margin-bottom:1rem">' + esc(step.title) + "</h1>" + step.html) + "</div>" +
+        : '<h1 style="margin-bottom:1rem">' + esc(step.title) + "</h1>" + speed + step.html) + "</div>" +
       '<div class="dock' + (d.index ? ' btn-pair">' + UI.btn("prev", "Anterior") : '" style="display:grid">') + forward + "</div></div>",
       {
         title: Vacation.DUO_LABELS[d.type].name,

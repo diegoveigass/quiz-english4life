@@ -1,4 +1,4 @@
-// Ajustes (#/settings): tema, meta diária, backup e verificação de aulas novas na pasta do curso.
+// Ajustes (#/settings): tema, meta diária, velocidade dos áudios, backup e verificação de aulas novas na pasta do curso.
 (function () {
   var esc = UI.esc;
   var scanning = false;
@@ -16,6 +16,8 @@
       '<section class="section"><fieldset data-goal><legend style="font-size:var(--text-l);font-weight:700;margin-bottom:.75rem">Meta diária</legend>' + Habit.GOALS.map(function (g) {
         return '<label class="choice"><input type="radio" name="goal" value="' + g + '"' + (Habit.goal() === g ? " checked" : "") + "><span>" + g + " minutos</span></label>";
       }).join("") + "</fieldset></section>" +
+      (Speech.supported() ? '<section class="section stack"><h2>Áudios</h2><p>Vale para todos os áudios. Também dá para mudar durante o exercício.</p><div class="btn-row">' +
+        Speech.speedControl() + UI.speakBtn("This is how fast the audio will sound. Is it good for you?", "Testar") + "</div></section>" : "") +
       '<section class="section stack"><h2>Aulas novas</h2><p>Procura na pasta do curso as aulas que ainda não têm exercícios. Funciona no computador onde a pasta está.</p>' +
       UI.btn("scan", "Verificar pasta do curso") + '<div data-scan role="status"></div></section>' +
       '<section class="section stack"><h2>Seu progresso</h2><p>Fica salvo só neste navegador. Salve uma cópia de vez em quando, ou para levar a outro aparelho.</p>' +
