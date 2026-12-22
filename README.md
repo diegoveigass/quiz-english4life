@@ -52,6 +52,7 @@ Ingles - English4Life/
       app.js               inicialização
     fonts/ icons/          fonte Atkinson Hyperlegible Next (licença OFL) e ícones
     tests/validate.js      confere dados e lógica
+    tools/publish.js       carimba a versão e publica
     sw.js, manifest.webmanifest   instalação e uso sem internet
 ```
 
@@ -87,7 +88,17 @@ alta; numa passagem, `audio` no lugar de `text` vira exercício de escuta.
 
 ## Publicar
 
-O site é a branch `main` no GitHub Pages. Ele atualiza cerca de 1 minuto depois do `git push`.
+Com as mudanças já em commit:
+
+```
+node tools/publish.js
+```
+
+Ele roda a conferência, grava a versão em `js/version.js` num commit à parte e faz o `git push`. O site é a
+branch `main` no GitHub Pages e atualiza em cerca de 1 minuto.
+
+O rodapé mostra número da versão, data e hash. O hash é o do último commit com mudanças, não o do carimbo.
+Numa cópia local com mudanças ainda não publicadas, o rodapé continua mostrando a última versão publicada.
 
 ## Limitações
 

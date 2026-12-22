@@ -109,6 +109,9 @@ if (ctx.Vacation) {
   check(V.buildWarmup(0, ctx.QUIZ_AULAS, none, 6, { cards: {} }).length === 6, "primeiro aquecimento incompleto");
 }
 
+run("js/version.js");
+check(/^[0-9a-f]{7,40}$/.test(ctx.APP_VERSION.commit) && ctx.APP_VERSION.number > 0 && /^\d{4}-\d{2}-\d{2}$/.test(ctx.APP_VERSION.date), "js/version.js inválido: rode node tools/publish.js --stamp");
+
 // Rodada: quem nunca apareceu entra antes.
 var a14 = ctx.Lessons.byId("aula14");
 var fresh = a14.questions.slice(-20).map(function (q) { return q.id; });

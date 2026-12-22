@@ -73,13 +73,21 @@
       meter(pct) + '<span class="stage-count">' + count + "</span></div>";
   }
 
+  // Rodapé com a versão e o commit publicado, para conferir se o aparelho já tem a última mudança.
+  function versionHtml() {
+    var v = window.APP_VERSION;
+    if (!v) return "";
+    return '<footer class="version">Versão ' + esc(v.number) + ", " + esc(v.date.split("-").reverse().join("/")) +
+      ', commit <a href="https://github.com/diegoveigass/quiz-english4life/commit/' + esc(v.commit) + '" target="_blank" rel="noopener">' + esc(v.commit) + "</a></footer>";
+  }
+
   // Desenha uma tela. opts: { title, immersive, handlers, focus }. Cada botão com data-act="x" chama
   // handlers.x(botão). O foco vai para o título, para quem usa teclado ou leitor de tela.
   function mount(html, opts) {
     var view = el("view");
     document.body.classList.toggle("immersive", !!opts.immersive);
     document.title = opts.title + " | English4Life";
-    view.innerHTML = html;
+    view.innerHTML = html + (opts.immersive ? "" : versionHtml());
     view.onclick = function (evt) {
       var hit = evt.target.closest("[data-act]");
       if (!hit) return;
