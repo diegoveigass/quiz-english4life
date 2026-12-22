@@ -171,4 +171,6 @@ a.row:hover, button.row:hover { background: var(--sunken); }
 .days a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius); color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
 .days a:hover { background: var(--sunken); }
 .days a.is-done { background: var(--right-tint); color: var(--right); font-weight: 700; }
+.days a.has-duo { position: relative; }
+.days a.has-duo::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .days a[aria-current] { background: var(--pen); color: var(--on-pen); font-weight: 700; }

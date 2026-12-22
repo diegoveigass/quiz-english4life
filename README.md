@@ -29,6 +29,7 @@ A rodada em andamento fica salva por 7 dias: dá para sair no meio e continuar d
 - **Frase inteira se digita.** Quem travar pode abrir a ajuda e montar com as palavras, mas a questão volta
   no dia seguinte.
 - **Erro de digitação** ganha um aviso e uma nova chance. Erro de gramática ou em tema de ortografia, não.
+- **Em dupla é opcional** no treino das férias: o dia fica completo sem ela, e o calendário marca os dias em que foi feita.
 - **Sequência:** terminar qualquer rodada, treino de cartões ou atividade em dupla conta o dia. Cada semana
   tem uma folga; duas faltas seguidas zeram.
 
@@ -52,7 +53,7 @@ Ingles - English4Life/
       app.js               inicialização
     fonts/ icons/          fonte Atkinson Hyperlegible Next (licença OFL) e ícones
     tests/validate.js      confere dados e lógica
-    tools/publish.js       carimba a versão e publica
+    tools/publish.js       sobe a versão e publica
     sw.js, manifest.webmanifest   instalação e uso sem internet
 ```
 
@@ -91,13 +92,21 @@ alta; numa passagem, `audio` no lugar de `text` vira exercício de escuta.
 Com as mudanças já em commit:
 
 ```
-node tools/publish.js
+node tools/publish.js minor
 ```
 
-Ele roda a conferência, grava a versão em `js/version.js` num commit à parte e faz o `git push`. O site é a
+A versão segue o SemVer (`major.minor.patch`):
+
+| Tipo | Quando | Exemplo |
+|---|---|---|
+| `patch` | correção | 1.2.3 → 1.2.4 |
+| `minor` | aula, exercício ou recurso novo | 1.2.3 → 1.3.0 |
+| `major` | reformulação do app, ou mudança que não aproveita o progresso salvo | 1.2.3 → 2.0.0 |
+
+O script roda a conferência, grava a versão em `js/version.js` num commit à parte e faz o `git push`. O site é a
 branch `main` no GitHub Pages e atualiza em cerca de 1 minuto.
 
-O rodapé mostra número da versão, data e hash. O hash é o do último commit com mudanças, não o do carimbo.
+O rodapé mostra número da versão, data e hash. O hash é o do último commit com mudanças, não o da versão.
 Numa cópia local com mudanças ainda não publicadas, o rodapé continua mostrando a última versão publicada.
 
 ## Limitações

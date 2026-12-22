@@ -34,7 +34,7 @@
       { id: "text", icon: text.listening ? "sound" : "lessons", name: text.listening ? "Escuta" : "Leitura", time: "5 min",
         desc: UI.en(text.passage.title) + (text.aula ? ", revisão da " + esc(text.aula.label) : ""),
         start: function () { Rounds.start({ kind: "text", day: day }); } },
-      { id: "duo", icon: "pair", name: "Em dupla: " + Vacation.DUO_LABELS[duo.type].name.toLowerCase(), time: "5 a 10 min", desc: Vacation.DUO_LABELS[duo.type].hint,
+      { id: "duo", optional: true, icon: "pair", name: "Em dupla: " + Vacation.DUO_LABELS[duo.type].name.toLowerCase(), time: "Opcional", desc: Vacation.DUO_LABELS[duo.type].hint,
         start: function () { Screens.duo.play(duo.type, duo.set, day); } }
     ];
   }
@@ -43,10 +43,10 @@
     var html = "";
     for (var i = 0; i < Vacation.TOTAL_DAYS; i++) {
       var iso = Vacation.dateOfDay(i);
-      html += '<a href="#/today/' + i + '"' + (i === day ? ' aria-current="date"' : "") + (days[iso] ? ' class="is-done"' : "") +
-        ' aria-label="' + Vacation.formatDate(iso) + (days[iso] ? ", feito" : "") + '">' + Number(iso.slice(8)) + "</a>";
+      html += '<a href="#/today/' + i + '"' + (i === day ? ' aria-current="date"' : "") + (days[iso] ? ' class="is-done' + (days[iso].duo ? " has-duo" : "") + '"' : "") +
+        ' aria-label="' + Vacation.formatDate(iso) + (days[iso] ? ", feito" + (days[iso].duo ? ", com atividade em dupla" : "") : "") + '">' + Number(iso.slice(8)) + "</a>";
     }
-    return '<div class="days">' + html + "</div>";
+    return '<div class="days">' + html + '</div><p class="soft small" style="margin-top:.75rem">O ponto marca os dias com atividade em dupla.</p>';
   }
 
   function vacation(day) {
@@ -55,8 +55,10 @@
     var done = store.days[iso] || {};
     var theme = Vacation.themeOfDay(day);
     var blocks = blocksOf(day);
-    var next = blocks.filter(function (b) { return !done[b.id]; })[0];
+    // A atividade em dupla depende de outra pessoa: não conta para completar o dia, só fica registrada.
+    var next = blocks.filter(function (b) { return !b.optional && !done[b.id]; })[0];
     var total = Object.keys(store.days).length;
+    var duos = Object.keys(store.days).filter(function (d) { return store.days[d].duo; }).length;
 
     UI.mount(
       '<p class="soft">' + (day === Vacation.todayIndex() ? "Hoje, " : "") + Vacation.formatDate(iso) + "</p>" +
@@ -65,13 +67,13 @@
       Habit.panelHtml() +
       '<div class="stack" style="margin-top:1.25rem">' + Rounds.resumeHtml() +
       (next
-        ? UI.btn("next", "Começar " + (next.id === "duo" ? "atividade em dupla" : next.name.toLowerCase()), "btn-primary btn-wide")
+        ? UI.btn("next", "Começar " + next.name.toLowerCase(), "btn-primary btn-wide")
         : '<p class="panel done"><strong>Treino do dia completo.</strong></p>') + "</div>" +
       '<ul class="rows section" style="margin-top:1.25rem">' + blocks.map(function (b, i) {
         return row(b.icon, b.name, b.desc, b.time, 'data-act="block" data-i="' + i + '"', done[b.id]);
       }).join("") + mistakesRow() + "</ul>" +
       '<p class="soft small">Um bloco só já conta como dia feito.</p>' +
-      '<section class="section">' + UI.fold("Dia " + (day + 1) + " de " + Vacation.TOTAL_DAYS + ", " + UI.plural(total, "feito", "feitos"), calendarHtml(day, store.days)) + "</section>",
+      '<section class="section">' + UI.fold("Dia " + (day + 1) + " de " + Vacation.TOTAL_DAYS + ", " + UI.plural(total, "feito", "feitos") + ", " + duos + " em dupla", calendarHtml(day, store.days)) + "</section>",
       {
         title: "Hoje",
         handlers: {
